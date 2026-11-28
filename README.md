@@ -81,7 +81,7 @@ for n in 08-preparacion-de-datos 09-estrategia-de-validacion 10-construccion-y-e
 done
 ```
 
-El producto de datos (API y aplicación web) se ejecuta como indica [entrega-2/producto/](entrega-2/producto/README.md#cómo-se-ejecuta).
+El producto de datos (API y aplicación web) se ejecuta como indica [entrega-2/producto/](entrega-2/producto/README.md#cómo-se-ejecuta-localmente) y se despliega con Docker, localmente o en Google Cloud Run, como indica [entrega-2/producto/despliegue/](entrega-2/producto/despliegue/README.md).
 
 ## Entorno de Python
 

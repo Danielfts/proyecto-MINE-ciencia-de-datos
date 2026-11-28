@@ -12,6 +12,8 @@ Todas las salidas de escenarios son **estrictamente agregadas** (sin exponer dat
 | [entrenar_arbol.py](entrenar_arbol.py) | Entrenamiento del modelo provisional | Entrena y exporta el árbol de decisión (`max_depth=8`, `min_samples_leaf=300`) a `artefactos/modelo.joblib` usando la partición por dueño grande del notebook 09 |
 | [api.py](api.py) | API REST (FastAPI) | Expone `/salud`, `/escenarios/predefinidos`, `/escenarios/simular`, `/escenarios/comparar`, `/escenarios/exportar`, `/hipotetico/simular` y `/modelo/recargar` |
 | [app.py](app.py) | Aplicación web (Dash) | Interfaz en identidad Uniandes con las 5 zonas del wireframe + pestaña de perfil hipotético (determinista + ML) + descarga de escenario congelado |
+| [datos_sinteticos.py](datos_sinteticos.py) | Datos sintéticos | Genera un `predios.parquet` falso con la estructura exacta del real, para desplegar y probar el producto sin los datos del municipio |
+| [despliegue/](despliegue/README.md) | Despliegue | Imagen Docker, despliegue local con Docker Compose y despliegue en Google Cloud Run |
 | `artefactos/` | `modelo.joblib` y `modelo.meta.json` | No se suben al repositorio (entrenados con datos del municipio) |
 
 ## Cómo cambiar de modelo de ML sin tocar código
@@ -36,6 +38,10 @@ uv run python entrega-2/producto/entrenar_arbol.py
 uv run uvicorn api:app --app-dir entrega-2/producto --reload   # API en http://127.0.0.1:8000 (docs en /docs)
 uv run python entrega-2/producto/app.py                        # aplicación en http://127.0.0.1:8050
 ```
+
+## Despliegue
+
+En contenedores Docker, localmente o en Google Cloud Run, como indica [despliegue/](despliegue/README.md). Sin los datos reales, el producto se despliega con los datos sintéticos que genera [datos_sinteticos.py](datos_sinteticos.py).
 
 ## Variables de entorno (preparado para Docker)
 

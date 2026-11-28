@@ -2,3 +2,7 @@
 # Sin esto git les cambia los finales de línea y dejan de coincidir con el contenido
 # que ili2pg guardó en la base (ver datos/README.md)
 datos/modelos-ladm-col/** -text
+
+# Los scripts de shell conservan el fin de línea LF también al clonar en Windows: con CRLF,
+# bash no los puede correr (ver entrega-2/producto/despliegue/)
+*.sh text eol=lf

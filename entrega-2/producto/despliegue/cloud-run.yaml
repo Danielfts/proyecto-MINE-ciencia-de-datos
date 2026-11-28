@@ -1,0 +1,70 @@
+# Servicio de Cloud Run del producto de datos (plantilla). desplegar-cloud-run.sh reemplaza
+# los marcadores en mayúsculas entre guiones bajos dobles y, cuando se despliega la imagen
+# con datos sintéticos, quita las líneas marcadas al final con «datos-reales».
+#
+# Un solo servicio con una URL: la aplicación web (Dash) recibe las peticiones y la API
+# (FastAPI) corre a su lado como contenedor auxiliar (sidecar). La aplicación la llama en
+# localhost:8000 y la API no queda expuesta a internet. Con datos reales, la API los lee de
+# un bucket privado montado en solo lectura.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: __SERVICIO__
+spec:
+  template:
+    metadata:
+      annotations:
+        # La aplicación arranca cuando la API ya responde /salud
+        run.googleapis.com/container-dependencies: '{"app":["api"]}'
+        # Segunda generación: la que monta buckets de Cloud Storage
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/startup-cpu-boost: "true"
+        # Sin tráfico escala a cero; nunca pasa de 3 instancias
+        autoscaling.knative.dev/maxScale: "3"
+    spec:
+      serviceAccountName: __CUENTA__
+      timeoutSeconds: 300
+      containers:
+        - name: app
+          image: __IMAGEN__
+          command: ["python", "entrega-2/producto/app.py"]
+          ports:
+            - name: http1
+              containerPort: 8050
+          env:
+            - name: API_URL
+              value: http://localhost:8000
+            - name: HOST
+              value: 0.0.0.0
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+        - name: api
+          image: __IMAGEN__
+          resources:
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          startupProbe:
+            httpGet:
+              path: /salud
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+          env:                                          # datos-reales
+            - name: PREDIOS_PATH                        # datos-reales
+              value: /mnt/datos/predios.parquet         # datos-reales
+            - name: MODELO_PATH                         # datos-reales
+              value: /mnt/datos/modelo.joblib           # datos-reales
+          volumeMounts:                                 # datos-reales
+            - name: datos                               # datos-reales
+              mountPath: /mnt/datos                     # datos-reales
+      volumes:                                          # datos-reales
+        - name: datos                                   # datos-reales
+          csi:                                          # datos-reales
+            driver: gcsfuse.run.googleapis.com          # datos-reales
+            readOnly: true                              # datos-reales
+            volumeAttributes:                           # datos-reales
+              bucketName: __BUCKET__                    # datos-reales
