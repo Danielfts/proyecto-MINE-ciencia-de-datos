@@ -1,0 +1,21 @@
+# Construye en Cloud Build la imagen del producto y la sube a Artifact Registry. La usa
+# desplegar-cloud-run.sh, que arma un contexto de construcción con solo los archivos que
+# copia el Dockerfile y pasa la imagen (_IMAGEN) y la variante (_VARIANTE).
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args:
+      - build
+      - --file=entrega-2/producto/despliegue/Dockerfile
+      - --target=${_VARIANTE}
+      - --tag=${_IMAGEN}
+      - .
+images:
+  - ${_IMAGEN}
+substitutions:
+  _VARIANTE: sinteticos
+options:
+  # Los registros van solo a Cloud Logging: en proyectos nuevos evita pedir permisos sobre
+  # el bucket de registros de Cloud Build
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

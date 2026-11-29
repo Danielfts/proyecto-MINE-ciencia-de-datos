@@ -1,0 +1,13 @@
+# Variante con datos sintéticos: la API usa la imagen «sinteticos», que ya trae datos falsos
+# con la estructura del archivo real y el árbol de decisión entrenado con ellos, en lugar de
+# montar los datos y el modelo reales. Desde la raíz del repositorio:
+#
+#   docker compose -f entrega-2/producto/despliegue/docker-compose.yml \
+#     -f entrega-2/producto/despliegue/docker-compose.sinteticos.yml up --build -d
+#
+# Las cifras que muestra el producto con estos datos no describen al municipio.
+services:
+  api:
+    build:
+      target: sinteticos
+    volumes: !reset []

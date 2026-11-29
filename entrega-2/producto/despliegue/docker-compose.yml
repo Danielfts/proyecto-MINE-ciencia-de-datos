@@ -1,0 +1,55 @@
+# Despliegue local del producto de datos: la API y la aplicación web, cada una en su
+# contenedor, construidos con el mismo Dockerfile. Desde la raíz del repositorio:
+#
+#   docker compose -f entrega-2/producto/despliegue/docker-compose.yml up --build -d
+#
+# Usa los datos y el modelo reales, que no están en el repositorio: datos/predios/predios.parquet
+# y entrega-2/producto/artefactos/ (ver README.md en esta carpeta). Sin ellos, la variante con
+# datos sintéticos es docker-compose.sinteticos.yml.
+#
+# Aplicación en http://127.0.0.1:8050 y API en http://127.0.0.1:8000/docs.
+# Los puertos se publican solo en 127.0.0.1: el producto trabaja con datos que no se
+# publican y no debe quedar expuesto en la red.
+name: transicion-predial
+
+services:
+  api:
+    build:
+      context: ../../..
+      dockerfile: entrega-2/producto/despliegue/Dockerfile
+      target: producto
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # predios.parquet y modelo.joblib no están en el repositorio ni en la imagen:
+      # se leen de estas carpetas locales, en modo de solo lectura
+      - ../../../datos/predios:/app/datos/predios:ro
+      - ../artefactos:/app/entrega-2/producto/artefactos:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/salud"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  app:
+    build:
+      context: ../../..
+      dockerfile: entrega-2/producto/despliegue/Dockerfile
+      target: producto
+    command: ["python", "entrega-2/producto/app.py"]
+    environment:
+      API_URL: http://api:8000
+      HOST: 0.0.0.0
+      PORT: "8050"
+    ports:
+      - "127.0.0.1:8050:8050"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8050/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,7 @@
+# El contexto de construcción es la raíz del repositorio. Solo entran a la imagen
+# requirements.txt, el código del producto y el esquema del parquet (que usa la variante
+# con datos sintéticos): nunca los datos, el modelo ni .env.
+*
+!requirements.txt
+!entrega-2/producto/*.py
+!datos/predios/construir.py
