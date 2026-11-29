@@ -89,10 +89,10 @@ Lista de pendientes derivada del enunciado ([Proyecto Final.pdf](Proyecto%20Fina
 
 ### 10. Construcción y evaluación del modelo (20%)
 
-- [ ] Entrenar modelos con al menos 3 algoritmos y distintos conjuntos de hiperparámetros
-- [ ] Evaluación cuantitativa con las métricas definidas en el enfoque analítico
-- [ ] Evaluación cualitativa complementaria (en la medida de lo posible)
-- [ ] Establecer oportunidades de mejora de los modelos
+- [x] Entrenar modelos con al menos 3 algoritmos y distintos conjuntos de hiperparámetros (ver [notebook 10](entrega-2/notebooks/10-construccion-y-evaluacion-del-modelo.ipynb))
+- [x] Evaluación cuantitativa con las métricas definidas en el enfoque analítico
+- [x] Evaluación cualitativa complementaria (en la medida de lo posible)
+- [x] Establecer oportunidades de mejora de los modelos
 
 ### 11. Construcción del producto de datos (20%)
 
