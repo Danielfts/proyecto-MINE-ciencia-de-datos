@@ -139,6 +139,13 @@ def escribir(recorrido, archivo, orden, con_voz):
         if paso["quien"] != quien:
             quien = paso["quien"]
             lineas += ["", f"**{reloj(paso['inicio'])} · {quien or SIN_ASIGNAR}**"]
+        if paso.get("grabacion"):
+            # Espacio para una grabación de pantalla (EscenaNarrada.grabacion)
+            g = dict(paso["grabacion"], descripcion=" ".join(paso["grabacion"]["descripcion"].split()))
+            lineas += ["", f"> **Grabación de la aplicación: {g['segundos']} s** "
+                           f"({reloj(paso['inicio'])} a {reloj(paso['fin'])}). {g['descripcion']}. "
+                           "Al montar el video, la grabación reemplaza el marco amarillo y este "
+                           "texto se dice sobre ella."]
         lineas += ["", paso["nota"]]
 
     destino = archivo.parent / "guion.md"

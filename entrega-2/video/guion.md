@@ -4,12 +4,12 @@ Generado a partir de `video_entrega_2.py`. No lo edite a mano: cambie la narraci
 
     uv run python -m herramientas_video.guion entrega-2/video/video_entrega_2.py
 
-**Duración: 7:24** de un máximo de 12:00.
+**Duración: 8:21** de un máximo de 12:00.
 Tiempos estimados a 15 caracteres por segundo; cambian cuando cada quien lea su parte.
 
 | Integrante | Tiempo de voz | Participación | Palabras |
 | --- | --- | --- | --- |
-| Daniel Felipe Triviño Santana | 2:49 | 41% | 376 |
+| Daniel Felipe Triviño Santana | 2:50 | 41% | 380 |
 | Nicolas Bedoya Figueroa | 1:52 | 27% | 248 |
 | Joubert Daniel Álvarez | 1:44 | 25% | 215 |
 | Gabriel Bejarano | 0:27 | 7% | 63 |
@@ -126,7 +126,7 @@ Pendiente: el mejor modelo en prueba, frente a repetir el pago de 2025.
 
 Pendiente: qué aprende el modelo, dónde se equivoca y qué lo mejoraría.
 
-> **Bloque de Daniel Felipe Triviño Santana: 0:11 de voz** (6:40 a 6:51)
+> **Bloque de Daniel Felipe Triviño Santana: 0:12 de voz** (6:40 a 7:49)
 
 ## 11. Producto de datos
 
@@ -134,15 +134,17 @@ Pendiente: qué aprende el modelo, dónde se equivoca y qué lo mejoraría.
 
 Pendiente: los componentes del producto y cómo se conectan.
 
-Pendiente: un recorrido por un escenario en la aplicación.
+> **Grabación de la aplicación: 60 s** (6:45 a 7:45). Recorrido por un escenario en el navegador: tarifas, alertas, indicadores, recaudo esperado y exportación. Al montar el video, la grabación reemplaza el marco amarillo y este texto se dice sobre ella.
+
+Pendiente: lo que se dice mientras se ve la grabación de la aplicación.
 
 Pendiente: cómo se despliega el producto.
 
-> **Bloque de Gabriel Bejarano: 0:27 de voz** (6:53 a 7:24)
+> **Bloque de Gabriel Bejarano: 0:27 de voz** (7:51 a 8:21)
 
 ## 12. Retroalimentación de la organización
 
-**6:53 · Gabriel Bejarano**
+**7:51 · Gabriel Bejarano**
 
 Pendiente: las interacciones con Multiaservi y lo que se acordó en cada una.
 
@@ -150,7 +152,7 @@ Pendiente: qué opinó la organización del producto y qué sigue.
 
 ## 13. Conclusiones
 
-**7:05 · Gabriel Bejarano**
+**8:02 · Gabriel Bejarano**
 
 Pendiente: los resultados más relevantes y si se cumplieron los objetivos.
 

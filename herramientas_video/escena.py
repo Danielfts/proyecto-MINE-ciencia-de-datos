@@ -111,24 +111,29 @@ class EscenaNarrada(VoiceoverScene):
         self.seccion_heredada = False
         self.marca_actual = None
 
-    def capturar(self, texto="", inicio=None, duracion=0.0):
-        """Guarda el cuadro actual como diapositiva, con su narración como nota."""
+    def capturar(self, texto="", inicio=None, duracion=0.0, grabacion=None):
+        """Guarda el cuadro actual como diapositiva, con su narración como nota.
+
+        `grabacion` marca el paso como el espacio de una grabación de pantalla (ver
+        `grabacion()`): {"segundos": ..., "descripcion": ...}.
+        """
         if not CARPETA_DIAPOSITIVAS:
             return
         carpeta = Path(CARPETA_DIAPOSITIVAS)
         carpeta.mkdir(parents=True, exist_ok=True)
         self.renderer.update_frame(self)
-        self.diapositivas.append(
-            {
-                "nota": texto,
-                "quien": self.quien if texto else None,
-                "seccion": self.titulo_seccion,
-                "heredado": self.seccion_heredada,
-                "inicio": round(self.renderer.time if inicio is None else inicio, 3),
-                "duracion": round(duracion, 3),
-                "fin": round(self.renderer.time, 3),
-            }
-        )
+        paso = {
+            "nota": texto,
+            "quien": self.quien if texto else None,
+            "seccion": self.titulo_seccion,
+            "heredado": self.seccion_heredada,
+            "inicio": round(self.renderer.time if inicio is None else inicio, 3),
+            "duracion": round(duracion, 3),
+            "fin": round(self.renderer.time, 3),
+        }
+        if grabacion:
+            paso["grabacion"] = grabacion
+        self.diapositivas.append(paso)
         imagen = self.renderer.camera.get_image()
         imagen.save(carpeta / f"{len(self.diapositivas):03d}.png")
         recorrido = {
@@ -143,12 +148,14 @@ class EscenaNarrada(VoiceoverScene):
 
     # ------------------------------------------------------- voz y textos
 
-    def narrar(self, *tramos, quien=None, pausa=0.2):
+    def narrar(self, *tramos, quien=None, pausa=0.2, minimo=0.0, grabacion=None):
         """Una locución partida en tramos (texto, acción).
 
         Cada acción recibe los segundos que dura su tramo, repartidos según lo
         que tarda en decirse el texto; si termina antes, se espera el resto.
         `quien` es el integrante que la dice; si se omite, sigue el anterior.
+        `minimo` alarga el paso hasta esos segundos aunque la voz termine antes, y
+        `grabacion` lo marca en la captura (los usa `grabacion()`).
         """
         if quien or self.quien:
             self.hablante(quien or self.quien)
@@ -165,7 +172,33 @@ class EscenaNarrada(VoiceoverScene):
                     accion(duracion)
                 self.safe_wait(duracion - (self.renderer.time - inicio))
         self.safe_wait(pausa)
-        self.capturar(texto, comienzo, locucion.duration)
+        faltan = minimo - (self.renderer.time - comienzo)
+        if faltan > 0:
+            self.safe_wait(faltan)
+        self.capturar(texto, comienzo, locucion.duration, grabacion=grabacion)
+
+    def grabacion(self, segundos, descripcion, *tramos, quien=None):
+        """Espacio de `segundos` para una grabación de pantalla, con la voz encima.
+
+        Pone en la zona de trabajo un marco amarillo de 16:9 con lo que mostrará la
+        grabación y su duración, y narra los `tramos` sobre él; el paso dura al menos
+        `segundos`. Al montar el video final, la grabación reemplaza el marco en ese
+        tramo; en las diapositivas queda el marco, y guion.md marca el tramo con su
+        hora de inicio y fin. Deja el marco en pantalla: quien llama lo retira.
+        Un salto de línea (\\n) en `descripcion` la parte en dos renglones en el marco.
+        """
+        marco = Rectangle(width=9.2, height=9.2 * 9 / 16, color=C_AMARILLO, stroke_width=3)
+        marco.move_to(UP * 0.1)
+        rotulo = VGroup(
+            Text("Grabación de la aplicación", font_size=34, color=C_AMARILLO),
+            ajustar(Text(descripcion, font_size=24, color=C_TEXTO), 8.4),
+            Text(f"{segundos} s", font_size=24, color=GRIS),
+        ).arrange(DOWN, buff=0.3).move_to(marco)
+        espacio = VGroup(marco, rotulo)
+        self.play(Create(marco), FadeIn(rotulo), run_time=0.8)
+        self.narrar(*tramos, quien=quien, minimo=segundos,
+                    grabacion={"segundos": segundos, "descripcion": descripcion})
+        return espacio
 
     def paso(self, duracion, *animaciones, nota=None, tope=1.8, minimo=0.5):
         """Animaciones de un tramo, sin estirarlas más allá de `tope` segundos."""

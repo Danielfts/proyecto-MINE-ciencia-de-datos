@@ -32,6 +32,9 @@ from herramientas_video.escena import *  # noqa: E402
 
 AQUI = Path(__file__).parent
 
+# Segundos reservados en la sección 11 para la grabación de la aplicación en el navegador
+DURACION_GRABACION = 60
+
 
 def cargar_video(ruta, nombre):
     """Importa el video de otra entrega como módulo aparte.
@@ -192,13 +195,21 @@ class EntregaBase(primera.EntregaBase):
             ),
             quien=DANIEL,
         )
-        self.narrar(
+        # Demostración: espacio para una grabación de pantalla de la aplicación en el
+        # navegador, con la voz encima. Se graba con los datos sintéticos (variante
+        # `sinteticos` de entrega-2/producto/despliegue/) y, al montar el video, reemplaza
+        # el marco amarillo durante DURACION_GRABACION segundos (ver guion.md).
+        self.play(FadeOut(puntos[0]), run_time=0.4)
+        espacio = self.grabacion(
+            DURACION_GRABACION,
+            "Recorrido por un escenario en el navegador:\ntarifas, alertas, indicadores, "
+            "recaudo esperado y exportación",
             (
-                # Capturas de la aplicación en imagenes/.
-                "Pendiente: un recorrido por un escenario en la aplicación.",
-                lambda d: self.paso(d, FadeIn(puntos[1], shift=RIGHT * 0.2)),
+                "Pendiente: lo que se dice mientras se ve la grabación de la aplicación.",
+                None,
             ),
         )
+        self.play(FadeOut(espacio), FadeIn(puntos[0]), FadeIn(puntos[1]), run_time=0.6)
         self.narrar(
             (
                 "Pendiente: cómo se despliega el producto.",
