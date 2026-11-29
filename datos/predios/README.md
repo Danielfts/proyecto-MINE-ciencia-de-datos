@@ -77,7 +77,7 @@ El Excel de facturación compara, predio por predio, el impuesto predial unifica
 
 - **El avalúo del catastro es el que vale.** Hacienda liquidó el impuesto de 2026 con su propio avalúo, que difiere del de la base catastral en cerca del 6 % de los predios. Por eso de la facturación no se toma ningún atributo catastral (avalúo, destino, áreas, zona), y `ipu_facturado_2026` no siempre corresponde a `avaluo_catastral`.
 - **`pago_2026` es una foto.** La vigencia 2026 no había cerrado cuando se sacó el archivo, que se generó el 25 de septiembre de 2026 según sus metadatos. Un `false` puede ser un pago que aún no se ha hecho.
-- **Falta confirmar con Hacienda qué significa la marca de pago:** si dice que se pagó el impuesto de esa vigencia o que el predio no tiene deuda.
+- **La marca de pago indica que se pagó el impuesto de esa vigencia.** Como el archivo es una foto, `pago_2025` cuenta también los pagos tardíos de 2025 hechos en 2026 hasta la fecha de extracción.
 
 ## Qué se dejó por fuera
 

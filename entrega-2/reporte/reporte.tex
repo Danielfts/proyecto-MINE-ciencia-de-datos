@@ -267,37 +267,26 @@ tome de forma explícita.
 % Las hipótesis o preguntas de negocio que guían la experimentación. Las técnicas
 % estadísticas, de visualización y de machine learning que las responderán. Las
 % métricas con las que se evaluará la calidad del modelo.
-\heredado
-\textbf{Preguntas de negocio.} (1)~¿Qué combinación de tarifas y límites de crecimiento para
-2027 acerca más el IPU facturado al pleno (KPI~1) sin que el aumento en la cola supere lo que la
-administración considere aceptable (KPI~2), cumpliendo la meta y los guardrails de la
-tabla~\ref{tab:kpis}? (2)~¿Qué tan bien se puede anticipar si un predio pagará su impuesto, para
-pasar del recaudo facturado al esperado? Para la segunda planteamos una hipótesis: el historial
-de pago explica la mayor parte del comportamiento (pagó en 2026 el 80\,\% de quienes pagaron en
-2025 y el 0,3\,\% de quienes no), y las características del predio mejoran la predicción donde
-hay incertidumbre: los predios nuevos y los que dejan de pagar.
+% Ajustada para la entrega final (issue #11): partición por dueño, grupos del historial,
+% línea base probabilística y métricas de clasificación; la validación del motor está prevista.
+\textbf{Preguntas.} (1)~¿Qué tarifas y límites para 2027 acercan más el IPU facturado al pleno
+(KPI~1) sin un choque excesivo en la cola (KPI~2), cumpliendo la meta y los guardrails de la
+tabla~\ref{tab:kpis}? (2)~¿Qué tan bien se anticipa si un predio pagará, para pasar del recaudo
+facturado al esperado? Hipótesis: el historial de pago explica casi todo, y las características
+del predio ayudan donde hay incertidumbre.
 
-\textbf{Técnicas.} La primera pregunta se responde con el motor de escenarios, que aplica a cada
-predio las tarifas y los límites de un escenario y calcula los indicadores; recorrer una malla de
-escenarios muestra la frontera entre convergencia y choque sobre la que decide la administración.
-La segunda se responde con
-un modelo de clasificación binaria. La variable objetivo es si el predio pagó la vigencia 2026 a
-la fecha de corte, y las variables son las que se conocen antes de la vigencia: el pago de 2025,
-con una categoría para los predios nuevos, y el avalúo, la destinación, la condición del predio,
-la zona y las áreas del catastro. Se compararán tres algoritmos, cada uno con varios conjuntos de
-hiperparámetros: regresión logística y un árbol de decisión poco profundo, fáciles de explicar, y
-\textit{gradient boosting}. El recaudo esperado de un escenario es
-$R_{\text{esperado}}=\sum_{i} \mathit{IPU}_i\,p_i$, donde $\mathit{IPU}_i$ es el impuesto del
-predio $i$ en el escenario y $p_i$ su probabilidad estimada de pago. El modelo describe asociaciones de 2026: no predice cómo reaccionarían los
-contribuyentes a un aumento distinto.
+\textbf{Técnicas.} La pregunta~1 se responde con un motor de escenarios que aplica tarifas y
+límites a cada predio; recorrer una malla de escenarios muestra la frontera entre convergencia y
+choque. La~2, con un clasificador de si el predio pagó la vigencia 2026, con variables previas a
+ella (historial de 2025, avalúo, destinación, condición, zona, áreas y dueño): regresión
+logística, árbol de decisión y \textit{gradient boosting}, cada uno con varios hiperparámetros. El
+recaudo esperado es $R_{\text{esperado}}=\sum_{i} \mathit{IPU}_i\,p_i$.
 
-\textbf{Métricas.} El motor se valida reproduciendo el IPU facturado en 2026 con las reglas del
-acuerdo vigente, salvo en el 6\,\% de predios cuyo avalúo difiere entre el catastro y Hacienda.
-El modelo se entrena con una partición estratificada en entrenamiento, validación y prueba, y se
-evalúa en prueba con ROC-AUC para la discriminación, y con \textit{log-loss} y una curva de
-calibración para la calidad de las probabilidades, que son las que entran al recaudo esperado.
-Todas las métricas se comparan con una línea base, repetir el pago de 2025, y se reportan por
-grupo: los predios que pagaron en 2025, los que no y los nuevos.
+\textbf{Métricas.} El motor se validará reproduciendo el IPU de 2026 con el acuerdo vigente. Los
+modelos se entrenan con una partición estratificada y por dueño grande, se eligen por
+\textit{log-loss} en validación y se evalúan una vez en prueba con ROC-AUC, calibración y la
+precisión, el recall y el F1 de ``no paga'', frente a una línea base: la tasa de pago de cada grupo
+del historial (pagó 2025, no pagó y sin registro).
 
 \end{espacio}
 
@@ -345,36 +334,30 @@ publica; está en el \enlace{\urldatos}{almacenamiento de la Universidad}, con a
 % multivariado sobre el pago, desbalance, sesgo del cruce, suficiencia por grupo y
 % qué implica cada hallazgo. Pendiente de revisión del equipo.
 El \repo{entrega-2/notebooks/06-entendimiento-de-los-datos.ipynb}{notebook de entendimiento de
-los datos} analiza los 22\,220 predios del levantamiento y los 19\,150 que Hacienda facturó en
-2026. Usa estadísticos de forma, Box-Cox, frecuencias, tablas cruzadas con chi-cuadrado y V de
-Cramér, Mann-Whitney por régimen, PCA, regresión descriptiva y AUC univariada, con histogramas,
-cajas, mapas de calor y un biplot.
+los datos} analiza los 22\,220 predios del levantamiento y los 19\,150 facturados en 2026 con
+técnicas univariadas y multivariadas, gráficas y no gráficas (Box-Cox, chi-cuadrado, V de Cramér,
+Mann-Whitney, PCA, regresión descriptiva, AUC univariada). \textbf{Avalúo.} Muy asimétrico
+(asimetría de 37,7), se analiza en $\log_{10}$ (Box-Cox $\lambda \approx 0$) y depende casi solo
+del tamaño (primer componente del PCA, $r = 0{,}92$).
 
-\textbf{Avalúo.} Es muy asimétrico (mediana de 236 millones, asimetría de 37,7) y se analiza en
-escala logarítmica (Box-Cox $\lambda \approx 0$). Depende casi solo del tamaño: el primer
-componente del PCA se correlaciona 0,92 con él. Para el motor, el avalúo es coherente entre
-predios comparables.
-
-\textbf{Pago.} Pagó la vigencia 2026 el 64\,\% de los predios facturados. El historial de 2025
-domina (V de Cramér = 0,57), y las características del catastro pesan donde el historial no
-decide: entre los predios sin registro de 2025, el decil de avalúo se asocia con el pago
-(V = 0,31) más del doble que entre los que pagaron (0,13), y pagó el 50\,\% de los predios nuevos
-frente al 61\,\% de los desenglobes. Para el modelo: el historial y la novedad del número predial
-entran como variables, con interacciones entre ellas y el resto.
+\textbf{Pago.} Pagó 2026 el 64\,\% de los facturados. El historial de 2025 domina (V de Cramér =
+0,57), y el catastro pesa donde el historial no decide: entre los predios sin registro de 2025, el
+decil de avalúo se asocia con el pago (V = 0,31) más que entre los que pagaron (0,13), y pagó el
+50\,\% de los predios nuevos y el 61\,\% de los desenglobes. Por eso el historial y la novedad del
+número predial entran al modelo.
 
 \begin{destacado}
 \textbf{Pagó en 2026 el 80,3\,\% de quienes pagaron 2025 y el 0,3\,\% de quienes no.} La
 incertidumbre está en el 20\,\% que dejó de pagar y en los 3\,927 predios sin registro de 2025.
 \end{destacado}
 
-\textbf{Desbalance.} En total es leve (64\,\% y 36\,\%), pero entre quienes no pagaron 2025 solo
-9 de 2\,703 pagaron. La partición se estratifica por pago y por historial, y las métricas se
-reportan por grupo. \textbf{Concentración.} El 1\,\% de los predios con mayor impuesto factura el
-46,8\,\% del total: el KPI~2 y el recaudo esperado dependen de pocos predios.
+\textbf{Desbalance y concentración.} Leve en total (64\,\% y 36\,\%), pero entre quienes no
+pagaron 2025 solo pagaron 9 de 2\,703: se estratifica por historial y se mide por grupo. El 1\,\% de
+los predios con mayor impuesto factura el 46,8\,\%.
 
 \begin{table}[H]
   \centering
-  \caption{Principales problemas de calidad en el levantamiento completo y su tratamiento en la preparación.}
+  \caption{Principales problemas de calidad (levantamiento completo) y su tratamiento.}
   \label{tab:calidad}
   \small
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}
@@ -387,19 +370,16 @@ reportan por grupo. \textbf{Concentración.} El 1\,\% de los predios con mayor i
     Año de construcción 2000 de relleno & 3\,322 & Faltante, con un indicador \\
     Avalúo igual a 0 & 2\,335 & Faltante, con un indicador \\
     Unidades de PH sin terreno ni pisos propios & 11\,052 & Terreno y pisos de su matriz \\
-    Predios del catastro sin facturación & 2\,888 & Fuera del modelo \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\textbf{Calidad y suficiencia.} La bitácora del notebook registra 32 problemas (tabla~\ref{tab:calidad});
-los formatos y dominios no tienen errores. El cruce con la facturación no sesga la muestra: 746
-de los 748 predios individuales sin facturar son predios cancelados en la actualización. Cada
-grupo del historial tiene miles de predios, y todas las variables candidatas tienen menos de
-5\,\% de faltantes, salvo el año de construcción (30\,\%). Los límites son el pago cortado al 25
-de septiembre de 2026, el avalúo con que Hacienda liquida, que difiere del catastral en cerca del
-6\,\% de los predios, y la marca de pago de 2025, que falta confirmar si indica el pago de esa
-vigencia o la ausencia de deuda.
+\textbf{Calidad y suficiencia.} La bitácora registra 32 problemas; formatos y dominios sin
+errores. El cruce con la facturación no sesga la muestra: 746 de los 748 predios individuales sin
+facturar fueron cancelados. Cada grupo tiene miles de predios, y las variables tienen menos de
+5\,\% de faltantes, salvo el año de construcción (30\,\%). Límites: el pago se cortó el 25 de
+septiembre de 2026, y Hacienda liquida con un avalúo distinto del catastral en cerca del 6\,\% de
+los predios.
 
 \end{espacio}
 
@@ -533,7 +513,7 @@ validación}).
 
 \textbf{Partición por dueño.} Hay dueños con cientos de predios que pagan todos o ninguno. Con una
 partición al azar, el modelo los reconoce en validación y parece mejor de lo que es: la logística
-y el árbol bajaban su \textit{log-loss} de 0,47 a 0,43 y 0,44. Por eso los predios de un mismo
+y el árbol bajaban su \textit{log-loss} de 0,47 a 0,44 y 0,43. Por eso los predios de un mismo
 dueño grande (50 dueños con 10 o más predios; el mayor tiene 769) van juntos, y la partición se
 estratifica por el pago, el historial y la condición del predio.
 
@@ -556,7 +536,7 @@ El \repo{entrega-2/notebooks/10-construccion-y-evaluacion-del-modelo.ipynb}{note
 entrena tres algoritmos en un \textit{pipeline} con el preprocesador de la sección~8, con varios
 conjuntos de hiperparámetros (tabla~\ref{tab:algoritmos}), frente a la línea base: la tasa de pago
 de cada grupo del historial en entrenamiento. La regla de elección se fijó antes de ver los
-resultados: el menor \textit{log-loss} en validación; a menos de 0,005, el mayor ROC-AUC, y luego
+resultados del \textit{gradient boosting}: el menor \textit{log-loss} en validación; a menos de 0,005, el mayor ROC-AUC, y luego
 el modelo más sencillo.
 
 \begin{table}[H]
