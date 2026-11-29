@@ -51,6 +51,9 @@
 % Tablas fijas en su lugar ([H]), para que no se salgan del espacio de su sección
 \usepackage{float}
 
+% Diagrama de bloques de la preparación (sección 8), dibujado con TikZ
+\usetikzlibrary{positioning,arrows.meta}
+
 % Espacio fijo por sección: ver espacio.tex y la tabla de espacios más abajo
 \input{espacio}
 
@@ -421,9 +424,97 @@ tarifas vigentes.
 % normalización, estandarización, imputación de faltantes, etc. Recomendado: un
 % diagrama de bloques funcional de los procesos (entrega-2/diagramas/preparacion.mmd).
 % Detalle en el notebook 08.
-Pendiente: el proceso de preparación, las transformaciones y la evidencia de los datos
-preparados, con enlace al
-\repo{entrega-2/notebooks/08-preparacion-de-datos.ipynb}{notebook de preparación de los datos}.
+El \repo{entrega-2/notebooks/08-preparacion-de-datos.ipynb}{notebook de preparación} convierte el
+archivo de predios en la tabla de entrenamiento. Las reglas fijas, que no aprenden de los datos
+(filtros, limpieza y nuevas características), se aplican antes de partir los datos; lo que sí
+aprende de ellos (medianas, desviaciones, categorías) se ajusta solo con entrenamiento, dentro del
+\textit{pipeline} (sección~\ref{sec:modelos}), para no filtrar información de validación y prueba
+(figura~\ref{fig:preparacion}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      caja/.style={draw, rectangle, align=center, font=\footnotesize, text width=3.25cm,
+        minimum height=1.0cm, inner sep=2pt},
+      ajustada/.style={caja, fill=amarillo},
+      flecha/.style={-{Latex[length=2mm]}, thick},
+      node distance=0.35cm and 0.55cm]
+    \node[caja] (a) {Archivo de predios, un predio por fila};
+    \node[caja, right=of a] (b) {Limpieza: rellenos e incoherencias a faltantes};
+    \node[caja, right=of b] (c) {25 características conocidas antes del pago};
+    \node[caja, right=of c] (d) {Unidad de análisis: 18\,802 predios privados facturados};
+    \node[caja, below=of d] (e) {Partición 70/15/15 por dueño grande (sección~9)};
+    \node[ajustada, left=of e] (f) {Imputación, \textit{one-hot} y estandarización};
+    \node[ajustada, left=of f] (g) {Tres algoritmos; elección en validación};
+    \node[caja, left=of g] (h) {Modelo elegido, evaluado una vez en prueba};
+    \draw[flecha] (a) -- (b); \draw[flecha] (b) -- (c); \draw[flecha] (c) -- (d);
+    \draw[flecha] (d) -- (e); \draw[flecha] (e) -- (f); \draw[flecha] (f) -- (g);
+    \draw[flecha] (g) -- (h);
+  \end{tikzpicture}
+  \caption{Diagrama de bloques de la preparación. En amarillo, los pasos que aprenden de los
+    datos y se ajustan solo con entrenamiento.}
+  \label{fig:preparacion}
+\end{figure}
+
+\textbf{Unidad de análisis y variable objetivo.} De los 22\,220 predios del levantamiento,
+19\,332 tienen facturación de 2026; sin vías, bienes de uso público ni parque cementerio (183), que
+suelen estar exentos, ni predios públicos (347) quedan 18\,802 predios privados facturados. La
+variable objetivo es si el predio había pagado la vigencia 2026 el 25 de septiembre de 2026
+(64,9\,\% sí), y el historial de 2025 define tres grupos: pagó (12\,414 predios; pagó 2026 el
+80,4\,\%), sin registro (3\,790; 58,1\,\%) y no pagó (2\,598; 0,3\,\%).
+
+\textbf{Limpieza.} Los rellenos y las incoherencias de la tabla~\ref{tab:calidad} pasan a
+faltantes: la fecha de visita (8\,281 predios), el año de construcción 2000 (3\,251), el área
+registral inválida (744) y el avalúo 0 (277). El año 2000 y el avalúo 0 conservan un indicador,
+porque el relleno también informa: un levantamiento incompleto o una liquidación con otro
+avalúo.
+
+\begin{table}[H]
+  \centering
+  \caption{Las 25 características del modelo: 12 numéricas, 8 categóricas y 5 binarias.}
+  \label{tab:caracteristicas}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}
+                     >{\raggedright\arraybackslash}p{0.81\linewidth}@{}}
+    \toprule
+    Grupo & Características \\
+    \midrule
+    Historial & Pago de 2025, con una categoría para los predios sin registro; novedad del número
+      predial (predio nuevo, desenglobe) \\
+    Valor y tamaño & Avalúo y áreas construida, registral y de terreno, en $\log_{10}$; en la PH, el
+      terreno de la matriz por el coeficiente de copropiedad \\
+    Construcción & Pisos del edificio (los de la matriz en la PH), unidades, construcciones y año de
+      construcción \\
+    Dueño & Titulares, predios del mismo titular ($\log_{10}$), persona jurídica y tasa de pago de
+      2025 de los \emph{otros} predios del mismo dueño grande y del mismo edificio; sin datos
+      personales \\
+    Catastro & Condición del predio, destinación, zona, resultado de la visita, tipo de derecho y
+      autorización de notificaciones \\
+    Calidad & Visita exitosa efectiva, matrícula e indicadores de avalúo 0 y año 2000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Codificación, imputación y escalado.} Se ajustan con entrenamiento: imputación con la
+mediana más un indicador, porque el faltante tiene significado (un lote no tiene año de
+construcción); \textit{one-hot}, con las categorías de menos de 30 predios agrupadas, y
+estandarización para la regresión logística en lugar de normalizar a un rango: las colas largas ya
+entran en $\log_{10}$ y la regularización solo trata igual a los coeficientes si las variables
+están en la misma escala.
+
+\textbf{Evidencia.} El archivo preparado tiene 18\,802 predios, las 25 características, la
+variable objetivo y el impuesto (solo para el recaudo esperado). Pasan del 5\,\% de faltantes el
+año de construcción (29\,\%) y las dos tasas de 2025 (71\,\% y 45\,\%: sin dueño grande o sin
+edificio). El preprocesador ajustado produce 57 columnas y transforma validación y prueba sin
+errores.
+
+\begin{destacado}
+\textbf{El impuesto facturado quedó fuera del modelo por fuga de información.} La tarifa efectiva
+toma unos pocos valores exactos que reúnen el 20\,\% de los predios, y en cada uno la tasa de pago
+es casi 0\,\% o casi 100\,\%, aun entre tarifas que difieren en pocos puntos: todo indica que el
+valor registrado cambia cuando el predio paga. Se usa solo para el recaudo esperado, y falta
+confirmarlo con Hacienda.
+\end{destacado}
 
 \end{espacio}
 
@@ -432,22 +523,118 @@ preparados, con enlace al
 % La estrategia de experimentación para entrenar y seleccionar el mejor modelo. La
 % partición en entrenamiento, validación y prueba, y un reporte breve de que los
 % subconjuntos conservan la distribución del conjunto original. Detalle en el notebook 09.
-Pendiente: la estrategia de experimentación, la partición y la verificación de las
-distribuciones, con enlace al
-\repo{entrega-2/notebooks/09-estrategia-de-validacion.ipynb}{notebook de validación}.
+\textbf{Estrategia.} Una sola partición en entrenamiento, validación y prueba (70/15/15: 13\,161,
+2\,821 y 2\,820 predios), porque con una sola transición entre vigencias no hay cómo validar en el
+tiempo. Cada algoritmo se entrena con varios conjuntos de hiperparámetros y se compara en
+validación por \textit{log-loss}, porque el recaudo esperado usa las probabilidades; el ROC-AUC,
+la calibración y el F1 de la clase ``no paga'' acompañan la decisión. El modelo elegido se evalúa
+una sola vez en prueba (\repo{entrega-2/notebooks/09-estrategia-de-validacion.ipynb}{notebook de
+validación}).
+
+\textbf{Partición por dueño.} Hay dueños con cientos de predios que pagan todos o ninguno. Con una
+partición al azar, el modelo los reconoce en validación y parece mejor de lo que es: la logística
+y el árbol bajaban su \textit{log-loss} de 0,47 a 0,43 y 0,44. Por eso los predios de un mismo
+dueño grande (50 dueños con 10 o más predios; el mayor tiene 769) van juntos, y la partición se
+estratifica por el pago, el historial y la condición del predio.
+
+\textbf{Distribuciones.} Lo estratificado tiene las mismas proporciones en los tres subconjuntos
+(chi-cuadrado con $p=1$; pagó entre el 64,8 y el 64,9\,\%). En lo demás, chi-cuadrado y
+Kolmogórov-Smirnov detectan diferencias pequeñas (V de Cramér de 0,07 o menos, estadístico KS de
+0,10 o menos; mediana del $\log_{10}$ del avalúo de 8,34, 8,33 y 8,43): el costo de no repartir a
+los dueños grandes.
 
 \end{espacio}
 
 \begin{espacio}{1.60}
 \section{Construcción y evaluación del modelo} % 20 %
+\label{sec:modelos}
 % Modelos con al menos tres algoritmos y distintos conjuntos de hiperparámetros.
 % Evaluación cuantitativa con las métricas del enfoque analítico (sección 4) y
 % cualitativa en la medida de lo posible. Oportunidades de mejora. Detalle en el
 % notebook 10.
-Pendiente: los algoritmos y sus hiperparámetros, la evaluación frente a la línea base y
-las oportunidades de mejora, con enlace al
-\repo{entrega-2/notebooks/10-construccion-y-evaluacion-del-modelo.ipynb}{notebook de
-modelado}.
+El \repo{entrega-2/notebooks/10-construccion-y-evaluacion-del-modelo.ipynb}{notebook de modelado}
+entrena tres algoritmos en un \textit{pipeline} con el preprocesador de la sección~8, con varios
+conjuntos de hiperparámetros (tabla~\ref{tab:algoritmos}), frente a la línea base: la tasa de pago
+de cada grupo del historial en entrenamiento. La regla de elección se fijó antes de ver los
+resultados: el menor \textit{log-loss} en validación; a menos de 0,005, el mayor ROC-AUC, y luego
+el modelo más sencillo.
+
+\begin{table}[H]
+  \centering
+  \caption{Algoritmos, hiperparámetros explorados y mejor conjunto en validación.}
+  \label{tab:algoritmos}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}
+                     >{\raggedright\arraybackslash}p{0.40\linewidth}
+                     >{\raggedleft\arraybackslash}p{0.07\linewidth}
+                     >{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+    \toprule
+    Algoritmo & Hiperparámetros explorados & Conj. & Mejor conjunto \\
+    \midrule
+    Regresión logística & $C$ (0,001 a 1), pesos balanceados, interacciones con el historial & 16
+      & $C=1$, sin pesos ni interacciones \\
+    Árbol de decisión & Profundidad (2 a 8), mínimo de predios por hoja (20 a 300), pesos & 36
+      & Profundidad 8, 300 por hoja \\
+    \textit{Gradient boosting} & Tasa, número de árboles, hojas por árbol, mínimo por hoja, L2 & 48
+      & Tasa 0,1; 100 árboles de 31 hojas; 100 por hoja \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Evaluación cuantitativa.} El \textit{gradient boosting} es el único que mejora el
+\textit{log-loss} de la línea base en validación, y la regla lo elige sin empates
+(tabla~\ref{tab:resultados}). En prueba conserva su ventaja para ordenar (figura~\ref{fig:prueba}), pero su
+\textit{log-loss} sube de 0,455 a 0,467, igual al de la línea base: está sobreajustado (0,30 en
+entrenamiento), y parte de su ventaja venía de elegir el mejor de 48 conjuntos en validación.
+
+\begin{table}[H]
+  \centering
+  \caption{Resultados en validación y, para la línea base y el modelo elegido, en prueba.}
+  \label{tab:resultados}
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & Línea base & Logística & Árbol & \textit{Gradient boosting} \\
+    \midrule
+    ROC-AUC (validación) & 0,761 & 0,775 & 0,804 & \textbf{0,840} \\
+    \textit{Log-loss} (validación) & 0,466 & 0,475 & 0,475 & \textbf{0,455} \\
+    F1 de ``no paga'', umbral 0,5 (validación) & 0,56 & 0,59 & 0,64 & \textbf{0,66} \\
+    \midrule
+    ROC-AUC (prueba) & 0,761 & & & 0,805 \\
+    \textit{Log-loss} (prueba) & 0,466 & & & 0,467 \\
+    F1 de ``no paga'', umbral 0,5 (prueba) & 0,56 & & & 0,64 \\
+    Recaudo esperado frente a lo pagado (prueba) & $-0{,}9$\,\% & & & $-3{,}9$\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{destacado}
+\textbf{El \textit{gradient boosting} ordena mejor, pero sus probabilidades no son mejores que la
+línea base.} En prueba encuentra al 54\,\% de los que no pagaron, con 80\,\% de precisión (la línea
+base, al 39\,\%), pero su recaudo esperado se aleja más de lo pagado. Sirve para priorizar el
+cobro; para el recaudo esperado de los escenarios conviene la tasa por grupo del historial o el
+modelo calibrado.
+\end{destacado}
+
+\textbf{Evaluación cualitativa.} En los tres modelos el historial de 2025 es lo que más pesa
+(importancia por permutación); el \textit{gradient boosting} saca además información del dueño
+(predios del titular, persona jurídica, pago de sus otros predios), y las variables físicas aportan
+poco. Sus falsas alarmas se concentran en los dueños grandes (no pagó el 51\,\% de los señalados,
+frente al 85\,\% en el resto): no puede saber cómo se comportará un dueño grande que no vio. El
+patrón tiene sentido para el negocio: quien no pagó 2025 no paga 2026, y un dueño grande paga o no
+en bloque.
+
+\textbf{Oportunidades de mejora.} Calibrar las probabilidades con datos distintos de prueba;
+elegir los hiperparámetros con validación cruzada por dueño (\texttt{StratifiedGroupKFold});
+regularizar más, y sobre todo mejores datos: fechas de pago y cartera, un identificador
+anonimizado del dueño, y la confirmación con Hacienda del impuesto que registra la facturación.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{imagenes/roc-calibracion-prueba.png}
+  \caption{Curvas ROC y de calibración en prueba: ordena mejor, pero se confía de más arriba.}
+  \label{fig:prueba}
+\end{figure}
 
 \end{espacio}
 
