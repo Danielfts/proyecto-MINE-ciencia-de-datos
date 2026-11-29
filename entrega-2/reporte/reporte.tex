@@ -456,8 +456,34 @@ modelado}.
 % El prototipo funcional con el mejor modelo, la API REST, la aplicación web y/o el
 % dashboard. El mecanismo de despliegue. El diagrama de arquitectura
 % (entrega-2/diagramas/arquitectura.mmd).
-Pendiente: el prototipo, su despliegue y su arquitectura, con enlace a
+% --- Prototipo y arquitectura (Joubert, issue #8): cerca de una página -----------
+Pendiente: el prototipo y su arquitectura, con enlace a
 \repo{entrega-2/producto/README.md}{la carpeta del producto}.
+
+% --- Despliegue (Gabriel, issue #9): cerca de media página ----------------------
+\textbf{Despliegue.} La API y la aplicación van en una
+\repo{entrega-2/producto/despliegue/Dockerfile}{imagen Docker} con dos variantes:
+\texttt{producto}, solo con el código, y \texttt{sinteticos}, con datos falsos y el árbol
+entrenado con ellos. Los datos reales y el modelo nunca entran a la imagen, porque identifican al
+municipio: se montan en solo lectura al ejecutar. En un equipo, Docker Compose levanta la API y la
+aplicación con los datos reales montados así y los puertos publicados solo en
+\texttt{127.0.0.1}. En Google Cloud Run, un solo servicio recibe las peticiones en la aplicación
+y corre la API a su lado como contenedor auxiliar (\textit{sidecar}), sin exponerla a internet;
+con datos reales, los lee de un bucket privado en solo lectura. Los
+\repo{entrega-2/producto/datos_sinteticos.py}{datos sintéticos} tienen el esquema exacto del
+archivo real y valores aleatorios: sirven para desplegar y probar el producto, y sus cifras no
+describen al municipio. Con ellos, un evaluador lo levanta solo con Docker, como detalla el
+\repo{entrega-2/producto/despliegue/README.md}{README del despliegue}:
+{\small
+\begin{verbatim}
+docker compose -f entrega-2/producto/despliegue/docker-compose.yml \
+  -f entrega-2/producto/despliegue/docker-compose.sinteticos.yml \
+  up --build -d
+\end{verbatim}
+}
+\noindent Cloud Run fue una prueba de concepto: estuvo arriba unas horas para la sustentación y
+luego se bajó. La aplicación corre con el servidor de desarrollo de Flask, suficiente para una
+demostración; un uso real pediría uno de producción, como gunicorn.
 
 \end{espacio}
 
