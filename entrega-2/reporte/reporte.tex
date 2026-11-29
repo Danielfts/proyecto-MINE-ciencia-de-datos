@@ -104,55 +104,38 @@
 % La organización y la problemática u oportunidad. La información clave del negocio
 % (estrategia, datos del sector) que sustenta su relevancia. Los objetivos del
 % proyecto y las métricas de negocio (KPIs) con las que se evaluará.
-\heredado
-\textbf{Organización y problemática.} Multiaservi Consultores Ltda., firma con más de 21 años
-en contabilidad pública y gestión tributaria territorial, asesora a la alcaldía de un municipio
-colombiano que acaba de concluir una actualización catastral, producida por un operador catastral
-y entregada por el gestor catastral municipal. Colombia avanza en la actualización de su catastro
-(según el IGAC, cerca del 45\,\% del territorio a finales de 2025 \cite{portafolio2025igac}), y
-donde llevaba años sin actualizarse el salto de los avalúos es abrupto: en este municipio, el
-avalúo mediano de los predios facturados se multiplicó por 4,1 entre 2025 y 2026. La
-administración bajó la tarifa mediana de 10,8 a 5,6 por mil y fijó límites transitorios al
-crecimiento del impuesto predial unificado (IPU), de 30\,\% a 80\,\% según el avalúo y vigentes
-hasta 2027, dentro del tope legal del doble del año anterior \cite{ley44}. Aun así, el IPU
-facturado casi se duplicó, el 24\,\% de los predios tuvo un aumento superior al 50\,\%, el 1\,\%
-con mayor IPU concentró el 56\,\% del aumento en pesos, y se facturó apenas la mitad del IPU
-pleno, el que corresponde a los nuevos avalúos (avalúo $\times$ tarifa).
+% Recortada para la entrega final: se pasaba por 23 líneas de su espacio.
+\textbf{Organización y problemática.} Multiaservi Consultores, firma con más de 21 años en
+gestión tributaria, asesora a un municipio colombiano que acaba de actualizar su
+catastro. El país avanza en ella (45\,\% del territorio en 2025
+\cite{portafolio2025igac}), y donde llevaba años sin hacerse el salto es abrupto: aquí
+el avalúo mediano se multiplicó por 4,1. Se bajó la tarifa mediana de 10,8 a 5,6
+por mil y se limitó el alza del impuesto predial unificado (IPU) entre 30\,\% y 80\,\% hasta 2027
+\cite{ley44}. Aun así, el IPU facturado casi se duplicó, el 1\,\% con mayor IPU concentró el
+56\,\% del aumento, y se facturó la mitad del IPU pleno.
 
-\textbf{Decisión.} Para 2027, la alcaldía necesita una política tributaria que acerque el
-impuesto a la nueva realidad económica sin choques excesivos, sin perder progresividad ni recaudo
-y con el menor costo político posible. La administración la radica como proyecto de acuerdo, con
-la guía de la consultoría, y el Concejo lo debate, lo modifica y lo aprueba antes de terminar el
-año.
-
-\textbf{Objetivos.} General: apoyar la construcción de ese proyecto de acuerdo con un producto de
-datos que permita comparar escenarios según los indicadores de la tabla~\ref{tab:kpis}.
-Específicos: (1)~estimar para cada predio el IPU pleno y la brecha frente a lo facturado, e
-identificar dónde se concentra; (2)~simular escenarios de tarifas y límites para 2027 y
-evaluarlos con esos indicadores.
-
-\textbf{KPIs.} Los dos KPIs se oponen a propósito: acercar el impuesto al pleno aumenta el choque.
-Las metas se definirán con la administración y la consultoría; la línea base sale de la
-facturación del predial 2025--2026.
+\textbf{Decisión y objetivos.} Para 2027, la alcaldía debe llevar al Concejo una política que
+acerque el impuesto a los nuevos avalúos sin choques excesivos ni pérdida de progresividad o
+recaudo. Objetivo: apoyarla con un producto de datos que compare escenarios con los indicadores
+de la tabla~\ref{tab:kpis}: (1)~estimar por predio el IPU pleno y su brecha, y (2)~simular y
+evaluar escenarios de tarifas y límites para 2027. Los KPIs se oponen a propósito.
 
 \begin{table}[H]
   \centering
   \caption{KPIs, meta y guardrails, con su línea base de 2026.}
   \label{tab:kpis}
+  \small
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}
-                     >{\raggedright\arraybackslash}p{0.47\linewidth}
-                     >{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+                     >{\raggedright\arraybackslash}p{0.52\linewidth}
+                     >{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
     \toprule
-    Indicador & Qué mide & Línea base 2026 \\
+    Indicador & Qué mide & Línea base \\
     \midrule
     KPI 1. Convergencia & IPU facturado / IPU pleno & 50\,\% \\
-    KPI 2. Choque en la cola & Aumento en pesos del IPU en el 1\,\% y el 5\,\% de
-      predios con mayor IPU & El 1\,\% concentró el 56\,\% del aumento \\
-    Meta. Recaudo & IPU facturado total frente al año anterior & 68\,300 millones \\
-    Guardrail. Progresividad & Tarifa efectiva (IPU / avalúo) no decreciente por decil
-      de avalúo & No se cumple \\
-    Guardrail. Legalidad & Ningún predio sobre el tope legal; la vivienda de menor
-      avalúo no sube más que en 2026 & Por medir \\
+    KPI 2. Choque & Aumento del IPU en el 1\,\% y 5\,\% de mayor IPU & 1\,\%: 56\,\% \\
+    Meta. Recaudo & IPU facturado total frente al año anterior & 68\,300 mill. \\
+    Guardrail. Progresividad & Tarifa efectiva no decreciente por decil de avalúo & No se cumple \\
+    Guardrail. Legalidad & Tope legal; vivienda de menor avalúo: alza $\leq$ 2026 & Por medir \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -165,50 +148,37 @@ facturación del predial 2025--2026.
 % dolores, en el detalle de los requerimientos o en el mockup.
 % Los usuarios potenciales, sus procesos actuales y sus dolores. Los requerimientos
 % del producto de datos, sus componentes analíticos y tecnológicos, y el mockup.
-\heredado
-\textbf{Usuarios y dolores.} El producto es una herramienta de apoyo a la decisión para
-Multiaservi: sus consultores la operan en cada proyecto de tarifas del predial, para
-clientes que cambian con cada ciclo electoral. Hoy la propuesta se arma en hojas de
-cálculo, se revisa con las secretarías de Hacienda y Planeación y con los asesores, la
-ajusta el alcalde y la debate el Concejo. Los dolores son cuatro: cada escenario nuevo
-que pide la administración obliga a rehacer cálculos a mano, con riesgo de error en
-plena negociación; el trabajo no se acumula entre municipios ni entre vigencias; cada
-tarifa y cada tope deben justificarse ante el Concejo en palabras simples, frente a
-actores que no siempre son técnicos; y lo facturado no es lo que se recauda.
+% Recortada para la entrega final: se pasaba por 12 líneas de su espacio.
+\textbf{Usuarios y dolores.} La operan los consultores de Multiaservi en cada proyecto de
+tarifas. Hoy la propuesta se arma en hojas de cálculo, se revisa con Hacienda y Planeación, la
+ajusta el alcalde y la debate el Concejo. Dolores: cada escenario se rehace a mano, con riesgo
+de error en plena negociación; el trabajo no se acumula entre municipios ni vigencias; cada
+tarifa se explica a no técnicos, y lo facturado no es lo que se recauda.
 
 \begin{wrapfigure}{r}{0.46\linewidth}
   \vspace{-1.2\baselineskip}
   \centering
   \includegraphics[width=\linewidth]{imagenes/mockup.png}
   \captionsetup{font=footnotesize,skip=3pt}
-  \caption{Wireframe de la aplicación: (1) tarifas y límites; (2) alertas; (3) indicadores;
-  (4) lectura en lenguaje llano; (5) gráficas. Cifras entre corchetes: marcadores.}
+  \caption{Wireframe: (1) tarifas y límites; (2) alertas; (3) indicadores; (4) lectura en
+  lenguaje llano; (5) gráficas.}
   \label{fig:mockup}
   \vspace{-1\baselineskip}
 \end{wrapfigure}
-\textbf{Dos superficies.} La decisión no se automatiza: el producto organiza la
-información para que la tomen personas. Tiene una superficie interactiva, para la
-consultora y las reuniones con la administración hasta el despacho del alcalde
-(figura~\ref{fig:mockup}), y una exportación congelada y versionada del escenario
-elegido (tablas, gráficas y textos en lenguaje llano), que sirve de insumo para el
-material que se lleva al Concejo. El Concejo no opera el simulador: cambiar valores en
-vivo durante el debate invitaría a tergiversar los resultados.
+\textbf{Dos superficies.} La decisión no se automatiza: hay una superficie interactiva
+para la consultora y la administración (figura~\ref{fig:mockup}) y una exportación
+congelada y versionada del escenario elegido para el Concejo, que no opera el simulador.
 
-\textbf{Requerimientos.} Funcionales: cargar los datos de un municipio (catastro en
-LADM-COL y facturación del predial) desde un formato documentado; definir tarifas por
-destino y rango de avalúo y límites de crecimiento por rango; calcular en segundos el
-IPU 2027 de cada predio y los indicadores de la tabla~\ref{tab:kpis}; comparar y
-versionar escenarios; estimar el recaudo esperado; alertar cuando un escenario incumpla
-un guardrail, y exportar el escenario congelado. No funcionales: explicabilidad en
-lenguaje llano, trazabilidad de cada exportación a su escenario y sus datos, ningún dato
-personal y uso exclusivo de la consultora.
+\textbf{Requerimientos.} Funcionales: cargar los datos de un municipio desde un formato
+documentado; definir tarifas y límites por destino y avalúo; calcular en segundos el IPU
+2027 de cada predio y los indicadores; comparar y versionar escenarios; estimar el recaudo
+esperado; alertar si se incumple un guardrail, y exportar. No funcionales: lenguaje llano,
+trazabilidad, sin datos personales y de uso exclusivo de la consultora.
 
-\textbf{Componentes.} (1)~Un motor de escenarios determinista, que aplica las tarifas y
-los topes como reglas de negocio; (2)~un modelo de \textit{machine learning} que estima
-la probabilidad de que cada predio pague la vigencia, entrenado con el indicador de pago
-de la facturación, y que ajusta el recaudo facturado a uno esperado; (3)~una API REST
-que expone el motor, el modelo y la exportación, y (4)~una aplicación web, la superficie
-interactiva. Se construirán en Python, con pandas, scikit-learn, FastAPI y Dash.
+\textbf{Componentes.} (1)~Un motor de escenarios determinista; (2)~un modelo de
+\textit{machine learning} que estima la probabilidad de pago de cada predio, para el recaudo
+esperado; (3)~una API REST que expone el motor y el modelo, y (4)~una aplicación web, en
+Python (pandas, scikit-learn, FastAPI y Dash).
 
 \end{espacio}
 
@@ -218,46 +188,21 @@ interactiva. Se construirán en Python, con pandas, scikit-learn, FastAPI y Dash
 % Implicaciones éticas, de privacidad, confidencialidad, transparencia y
 % regulatorias en este contexto. Las fuentes consultadas se citan con \cite{clave}
 % y van en referencias.bib.
-\heredado
-
-\textbf{Protección de datos personales.} Los registros catastrales vinculan predios con personas, por lo que su tratamiento se rige por
-la Ley 1581 de 2012: la alcaldía es la responsable del tratamiento y Multiaservi actúa como
-encargada \cite{ley1581_2012}. El proyecto aplica la minimización desde la construcción de los
-datos: el archivo de análisis no contiene nombres, documentos ni contactos de los propietarios
-(los titulares quedan reducidos a conteos), los números de identificación se borran de los
-textos libres, de las geometrías solo quedan medidas y de la facturación solo se leen el
-impuesto y el indicador de pago. Como el número predial sigue identificando cada predio, el
-archivo no es anónimo: no se publica en el repositorio, ninguna salida muestra datos de un
-predio individual y el municipio no se nombra en los entregables.
-
-\textbf{Transparencia.} Los registros catastrales y tributarios de cada predio no se publican: la Ley 1712 de 2014
-exceptúa del acceso público la información que afecta la intimidad de las personas
-\cite{ley1712_2014}. Lo que sí es público es la decisión: el proyecto de acuerdo y su
-sustentación técnica se debaten en el Concejo y se publican con el acuerdo. Por eso, lo que
-el producto exporte para esa sustentación debe ser agregado, explicable en palabras simples y
-presentar el recaudo esperado como una estimación sujeta a incertidumbre, no como una
-garantía.
-
-% POR CONFIRMAR (equipo, revisión interna): compactar esta parte en una oración, quitar
-% "datos de fuentes autorizadas…" y advertir que la Ley 1995 de 2019 se aplicaba por cinco
-% años desde agosto de 2019 (art. 3), salvo que se confirme una prórroga.
-\textbf{Legalidad tributaria y normativa catastral.} El aplicativo deberá incorporar las disposiciones legales aplicables al Impuesto Predial Unificado, 
-considerando la Ley 44 de 1990 y la Ley 1995 de 2019 \cite{ley44,ley1995_2019}. Estas normas deberán analizarse conjuntamente con 
-las reglas tributarias municipales vigentes y las condiciones específicas aplicables a cada predio.
-
-Por otra parte, los datos de entrada deberán proceder de fuentes autorizadas y contar con la documentación
-necesaria para interpretar sus variables y estructuras.
-
-\textbf{Equidad tributaria y prevención de sesgos.} Un menor historial de pago en un grupo de
-predios no demuestra una menor capacidad económica de sus propietarios. Por eso, el modelo de
-pago solo estima el recaudo agregado, no atribuye responsabilidades individuales, y sus errores
-se compararán entre grupos de predios.
-
-\textbf{Costo político y progresividad.} Los límites al crecimiento del IPU concentran su alivio en pocos predios: el 1\,\% de los
-predios con mayor brecha acumula el 47\,\% de la brecha frente al IPU pleno. Mitigar el costo
-político puede, por eso, volver menos progresivo el impuesto. El producto hace visible esa
-tensión con el guardrail de progresividad de la tabla~\ref{tab:kpis}, para que la decisión se
-tome de forma explícita.
+% Recortada para la entrega final: se pasaba por 22 líneas de su espacio. Aplica la nota
+% "POR CONFIRMAR" de la revisión interna: la parte legal queda en una oración, sin "datos de
+% fuentes autorizadas…". Falta confirmar si la Ley 1995 de 2019 (art. 3) tuvo prórroga.
+\textbf{Datos personales.} Los registros catastrales vinculan predios con personas y se rigen
+por la Ley 1581 de 2012: la alcaldía es responsable y Multiaservi, encargada
+\cite{ley1581_2012}. El archivo de análisis no tiene nombres, documentos ni contactos. Como el número predial identifica cada predio, el
+archivo no se publica, ninguna salida muestra un predio y el municipio no se nombra.
+\textbf{Transparencia.} La información de cada predio está exceptuada del acceso público
+\cite{ley1712_2014}; lo público es la decisión, y lo que se exporte para el Concejo es agregado
+y presenta el recaudo esperado como estimación. \textbf{Legalidad.} El motor aplica los topes
+legales al aumento del IPU \cite{ley44,ley1995_2019}.
+\textbf{Equidad.} Un menor historial de pago no demuestra menor capacidad económica: el modelo
+no atribuye responsabilidades individuales y sus errores se comparan por grupo. Los límites
+concentran su alivio (el 1\,\% con mayor brecha acumula el 47\,\%), y el guardrail de
+progresividad lo hace visible.
 
 \end{espacio}
 
@@ -297,28 +242,20 @@ del historial (pagó 2025, no pagó y sin registro).
 % origen, el acceso y la pertinencia de cada fuente.
 % Las fuentes de datos, según su estructura e importancia. El diccionario de datos
 % completo va en el repositorio; aquí, solo las entidades o atributos más relevantes.
-\heredado
-Los datos vienen de dos fuentes del municipio y se integran en un solo archivo con un predio por
-fila. La primera es el levantamiento catastral, producido por el operador catastral y entregado
-por el gestor catastral como un archivo de transferencia
-\enlace{https://www.interlis.ch/en}{INTERLIS} en el modelo
-\enlace{https://www.igac.gov.co/catastro-multiproposito/ladmcol}{LADM-COL}. Se cargó
-en PostgreSQL con \enlace{https://github.com/claeis/ili2db}{ili2pg} (217 tablas) y se podó a las 45 tablas con contenido útil; una consulta
-SQL arma cada predio con sus terrenos, construcciones, unidades y titulares (estos, reducidos a
-conteos), y un programa en Python lo escribe en un archivo parquet con un esquema fijo. La
-segunda es el comparativo de facturación del impuesto predial de 2025 y 2026, exportado por la
-Secretaría de Hacienda: de él solo se toman el impuesto facturado en 2026 y si el predio pagó en
-2025 y en 2026, unidos por el número predial. El catastro es la fuente de todo atributo
-catastral, y el archivo final tiene 22\,220 predios y ningún dato personal.
-
-Los atributos principales son el avalúo catastral, la destinación económica, la condición del
-predio (no sometido a propiedad horizontal, propiedad horizontal, condominio o informal), la zona
-urbana o rural, las áreas de terreno y construida, el uso, la edad y la altura de las
-construcciones, el resultado de la visita de campo, las novedades del número predial frente al
-catastro anterior y, de la facturación, el impuesto facturado y el pago. El proceso completo está
-en el \repo{datos/predios/README.md}{repositorio}, con el
-\repo{datos/predios/diccionario/diccionario-de-datos.pdf}{diccionario de datos}. El archivo no se
-publica; está en el \enlace{\urldatos}{almacenamiento de la Universidad}, con acceso restringido.
+% Recortada para la entrega final: se pasaba por 10 líneas de su espacio.
+Dos fuentes del municipio se integran en un archivo con un predio por fila. La principal es el
+levantamiento catastral, entregado por el gestor catastral en
+\enlace{https://www.interlis.ch/en}{INTERLIS} con el modelo
+\enlace{https://www.igac.gov.co/catastro-multiproposito/ladmcol}{LADM-COL}: se cargó en
+PostgreSQL con \enlace{https://github.com/claeis/ili2db}{ili2pg}, se podó de 217 a 45 tablas
+útiles y se armó un registro por predio, con los titulares reducidos a conteos. Aporta los
+atributos del predio: avalúo, destinación, condición, zona, áreas, construcciones y novedades del
+número predial. La segunda, el comparativo de facturación 2025--2026 de Hacienda, aporta el
+impuesto de 2026 y el pago de 2025 y 2026 (la variable objetivo). Son 22\,220 predios sin datos
+personales; la construcción y el
+\repo{datos/predios/diccionario/diccionario-de-datos.pdf}{diccionario de datos} están en el
+\repo{datos/predios/README.md}{repositorio}, y el archivo, restringido, en el
+\enlace{\urldatos}{almacenamiento de la Universidad}.
 
 \end{espacio}
 
@@ -389,7 +326,6 @@ los predios.
 % próximas "genéricas o poco conectadas con los hallazgos". Es la que más hay que
 % rehacer: insights para el negocio y acciones concretas que salgan de ellos.
 % Primeras conclusiones e insights, y las acciones que siguen.
-\heredado
 Los datos alcanzan para las dos preguntas: la facturación cubre el 87\,\% del levantamiento y el
 historial de pago anticipa casi todo el comportamiento. El 10\,\% de los predios con mayor
 impuesto factura el 81\,\% del total, y en él recae el KPI~2. Sigue validar el motor con las
