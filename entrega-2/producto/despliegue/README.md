@@ -14,7 +14,7 @@ El producto (la API y la aplicación web) se despliega en contenedores Docker: e
 
 ## En un equipo, con Docker
 
-Los comandos van desde la raíz del repositorio. Solo hace falta Docker: las dependencias se instalan dentro de la imagen.
+Los comandos van desde la raíz del repositorio. Solo hace falta Docker: las dependencias se instalan dentro de la imagen. Con podman en lugar de Docker, `Dockerfile.dockerignore` no se aplica solo: al construir hay que pasar `--ignorefile entrega-2/producto/despliegue/Dockerfile.dockerignore`.
 
 **Con datos sintéticos**, sin nada más:
 
@@ -50,7 +50,7 @@ Un solo servicio, con una URL: la aplicación web recibe las peticiones y la API
 **Con datos sintéticos.** El servicio queda público: cualquiera con la URL abre la aplicación.
 
 ```bash
-git clone --branch despliegue-cloud-run https://github.com/Danielfts/proyecto-MINE-ciencia-de-datos.git
+git clone https://github.com/Danielfts/proyecto-MINE-ciencia-de-datos.git
 cd proyecto-MINE-ciencia-de-datos
 PROYECTO=<id-del-proyecto> entrega-2/producto/despliegue/desplegar-cloud-run.sh
 ```
@@ -102,12 +102,15 @@ gcloud projects add-iam-policy-binding <id-del-proyecto> --member "serviceAccoun
 gcloud projects add-iam-policy-binding <id-del-proyecto> --member "serviceAccount:$NUMERO-compute@developer.gserviceaccount.com" --role roles/logging.logWriter
 ```
 
-**Para borrar todo** (el servicio, las imágenes y la cuenta de servicio):
+**Para borrar todo** (el servicio, las imágenes, la cuenta de servicio y, si se desplegó con datos reales, el bucket con los datos y el modelo):
 
 ```bash
 gcloud run services delete transicion-predial --region us-east1 --project <id-del-proyecto>
 gcloud artifacts repositories delete transicion-predial --location us-east1 --project <id-del-proyecto>
 gcloud iam service-accounts delete transicion-predial@<id-del-proyecto>.iam.gserviceaccount.com --project <id-del-proyecto>
+gcloud storage rm --recursive gs://<bucket>   # solo con datos reales
 ```
+
+Si el proyecto de Google Cloud se creó solo para esta prueba, lo más simple es borrar el proyecto completo (`gcloud projects delete <id-del-proyecto>`).
 
 **Limitaciones.** La aplicación Dash corre con el servidor de Flask, suficiente para una demostración con pocos usuarios a la vez; para un uso mayor convendría servirla con gunicorn. En Cloud Run la API no queda expuesta: su documentación interactiva (`/docs`) se consulta en el despliegue local.
