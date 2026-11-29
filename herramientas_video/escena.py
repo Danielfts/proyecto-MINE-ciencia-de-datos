@@ -48,6 +48,11 @@ C_ROJO = "#FF6B6B"
 # de la primera entrega). guion.py pone su equivalente junto al título en el guion.
 MARCA_HEREDADO = "Heredado de la primera entrega · pendiente de aprobación"
 
+# Marca de los pasos cuyo texto todavía no se puede escribir (por ejemplo, porque
+# depende de una reunión que no ha ocurrido): el texto simula lo que diría la sección
+# para medir el tiempo, y no debe tomarse como real. Ver narrar(simulado=True).
+MARCA_SIMULADO = "Texto simulado · pendiente de escribir"
+
 # La pantalla mide 14,2 x 8 unidades. Nada debe pasar de x = ±6,9 ni bajar de y = −2,9:
 # más abajo está la nota.
 ANCHO_UTIL = 13.2
@@ -82,6 +87,16 @@ def marca_heredado():
     return VGroup(fondo, texto).to_corner(UR, buff=0.4).shift(DOWN * 0.36)
 
 
+def marca_simulado():
+    """Etiqueta de los pasos con texto simulado: negro sobre amarillo, en el lugar de la de heredado."""
+    texto = Text(MARCA_SIMULADO, font_size=14, color="#000000")
+    fondo = RoundedRectangle(
+        corner_radius=0.08, width=texto.width + 0.24, height=texto.height + 0.12,
+        fill_color=C_AMARILLO, fill_opacity=1, stroke_width=0,
+    ).move_to(texto)
+    return VGroup(fondo, texto).to_corner(UR, buff=0.4).shift(DOWN * 0.36)
+
+
 def figura(ruta, alto=4.6):
     """Imagen (por ejemplo, una gráfica exportada de un notebook) lista para la zona de trabajo."""
     return ImageMobject(str(ruta)).scale_to_fit_height(alto)
@@ -110,8 +125,9 @@ class EscenaNarrada(VoiceoverScene):
         self.heredado = False
         self.seccion_heredada = False
         self.marca_actual = None
+        self.marca_simulado = None
 
-    def capturar(self, texto="", inicio=None, duracion=0.0, grabacion=None):
+    def capturar(self, texto="", inicio=None, duracion=0.0, grabacion=None, simulado=False):
         """Guarda el cuadro actual como diapositiva, con su narración como nota.
 
         `grabacion` marca el paso como el espacio de una grabación de pantalla (ver
@@ -133,6 +149,8 @@ class EscenaNarrada(VoiceoverScene):
         }
         if grabacion:
             paso["grabacion"] = grabacion
+        if simulado:
+            paso["simulado"] = True
         self.diapositivas.append(paso)
         imagen = self.renderer.camera.get_image()
         imagen.save(carpeta / f"{len(self.diapositivas):03d}.png")
@@ -148,17 +166,24 @@ class EscenaNarrada(VoiceoverScene):
 
     # ------------------------------------------------------- voz y textos
 
-    def narrar(self, *tramos, quien=None, pausa=0.2, minimo=0.0, grabacion=None):
+    def narrar(self, *tramos, quien=None, pausa=0.2, minimo=0.0, grabacion=None, simulado=False):
         """Una locución partida en tramos (texto, acción).
 
         Cada acción recibe los segundos que dura su tramo, repartidos según lo
         que tarda en decirse el texto; si termina antes, se espera el resto.
         `quien` es el integrante que la dice; si se omite, sigue el anterior.
         `minimo` alarga el paso hasta esos segundos aunque la voz termine antes, y
-        `grabacion` lo marca en la captura (los usa `grabacion()`).
+        `grabacion` lo marca en la captura (los usa `grabacion()`). `simulado` marca
+        el texto como simulado: pone MARCA_SIMULADO mientras dura y lo anota en el guion.
         """
         if quien or self.quien:
             self.hablante(quien or self.quien)
+        if simulado and self.marca_simulado is None:
+            self.marca_simulado = marca_simulado()
+            self.play(FadeIn(self.marca_simulado), run_time=0.3)
+        elif not simulado and self.marca_simulado is not None:
+            self.play(FadeOut(self.marca_simulado), run_time=0.3)
+            self.marca_simulado = None
         texto = " ".join(t for t, _ in tramos)
         pesos = [peso_hablado(t) for t, _ in tramos]
         comienzo = self.renderer.time
@@ -175,9 +200,9 @@ class EscenaNarrada(VoiceoverScene):
         faltan = minimo - (self.renderer.time - comienzo)
         if faltan > 0:
             self.safe_wait(faltan)
-        self.capturar(texto, comienzo, locucion.duration, grabacion=grabacion)
+        self.capturar(texto, comienzo, locucion.duration, grabacion=grabacion, simulado=simulado)
 
-    def grabacion(self, segundos, descripcion, *tramos, quien=None):
+    def grabacion(self, segundos, descripcion, *tramos, quien=None, simulado=False):
         """Espacio de `segundos` para una grabación de pantalla, con la voz encima.
 
         Pone en la zona de trabajo un marco amarillo de 16:9 con lo que mostrará la
@@ -196,7 +221,7 @@ class EscenaNarrada(VoiceoverScene):
         ).arrange(DOWN, buff=0.3).move_to(marco)
         espacio = VGroup(marco, rotulo)
         self.play(Create(marco), FadeIn(rotulo), run_time=0.8)
-        self.narrar(*tramos, quien=quien, minimo=segundos,
+        self.narrar(*tramos, quien=quien, minimo=segundos, simulado=simulado,
                     grabacion={"segundos": segundos, "descripcion": descripcion})
         return espacio
 
@@ -269,3 +294,4 @@ class EscenaNarrada(VoiceoverScene):
         self.seccion_actual = None
         self.hablante_actual = None
         self.marca_actual = None
+        self.marca_simulado = None

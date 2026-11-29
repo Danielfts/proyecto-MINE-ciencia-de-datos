@@ -146,7 +146,10 @@ def escribir(recorrido, archivo, orden, con_voz):
                            f"({reloj(paso['inicio'])} a {reloj(paso['fin'])}). {g['descripcion']}. "
                            "Al montar el video, la grabación reemplaza el marco amarillo y este "
                            "texto se dice sobre ella."]
-        lineas += ["", paso["nota"]]
+        if paso.get("simulado"):
+            lineas += ["", f"*[Texto simulado, pendiente de escribir]* {paso['nota']}"]
+        else:
+            lineas += ["", paso["nota"]]
 
     destino = archivo.parent / "guion.md"
     destino.write_text("\n".join(lineas) + "\n", encoding="utf-8")

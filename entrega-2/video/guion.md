@@ -4,156 +4,144 @@ Generado a partir de `video_entrega_2.py`. No lo edite a mano: cambie la narraci
 
     uv run python -m herramientas_video.guion entrega-2/video/video_entrega_2.py
 
-**Duración: 8:21** de un máximo de 12:00.
-Tiempos estimados a 15 caracteres por segundo; cambian cuando cada quien lea su parte.
+**Duración: 11:39** de un máximo de 12:00.
+Tiempos medidos con la voz del prototipo.
 
 | Integrante | Tiempo de voz | Participación | Palabras |
 | --- | --- | --- | --- |
-| Daniel Felipe Triviño Santana | 2:50 | 41% | 380 |
-| Nicolas Bedoya Figueroa | 1:52 | 27% | 248 |
-| Joubert Daniel Álvarez | 1:44 | 25% | 215 |
-| Gabriel Bejarano | 0:27 | 7% | 63 |
+| Daniel Felipe Triviño Santana | 2:41 | 25% | 380 |
+| Nicolas Bedoya Figueroa | 2:40 | 25% | 403 |
+| Joubert Daniel Álvarez | 2:46 | 26% | 379 |
+| Gabriel Bejarano | 2:34 | 24% | 386 |
 
-> **Bloque de Daniel Felipe Triviño Santana: 1:17 de voz** (0:01 a 1:22)
+> **Bloque de Daniel Felipe Triviño Santana: 0:58 de voz** (0:01 a 1:03)
 
 ## Portada
 
 **0:01 · Daniel Felipe Triviño Santana**
 
-Pendiente: una frase que presente el proyecto y lo que trae la entrega final.
+Transición predial 2027: un producto de datos para fijar las tarifas del impuesto predial después de una actualización catastral. Esta es nuestra entrega final.
 
-## 1. Problemática y entendimiento del negocio (heredado de la primera entrega, pendiente de aprobación)
+## 1. Problemática y entendimiento del negocio
 
-**0:08 · Daniel Felipe Triviño Santana**
+**0:14 · Daniel Felipe Triviño Santana**
 
-Multiaservi Consultores asesora a un municipio colombiano que acaba de actualizar su catastro. Su avalúo mediano se multiplicó por 4,1 y, aunque bajó la tarifa, el impuesto facturado casi se duplicó.
+Multiaservi Consultores asesora a un municipio colombiano que acaba de actualizar su catastro: el avalúo mediano se multiplicó por 4,1. Aun así, en 2026 se facturó solo la mitad del impuesto pleno, y los límites al aumento vencen en 2027. El objetivo es comparar escenarios de tarifas que acerquen el impuesto al pleno sin un choque excesivo para los predios de mayor impuesto.
 
-Aun así, se facturó solo la mitad del impuesto pleno: una brecha de 68 mil millones de pesos. Y los límites al aumento vencen en 2027.
+## 2. Ideación: el producto de datos
 
-El objetivo: comparar escenarios de tarifas para 2027 con dos indicadores opuestos: cuánto se acerca el impuesto al pleno y cuánto sube para los predios de mayor impuesto, sin sacrificar recaudo, progresividad ni legalidad.
+**0:43 · Daniel Felipe Triviño Santana**
 
-## 2. Ideación: el producto de datos (heredado de la primera entrega, pendiente de aprobación)
+Lo usan los consultores, que hoy arman cada propuesta en hojas de cálculo. Proponemos cuatro piezas: un motor de escenarios, un modelo de probabilidad de pago, una API y una aplicación web. Al Concejo llega un escenario congelado, con sus cifras explicadas en palabras simples.
 
-**0:53 · Daniel Felipe Triviño Santana**
+> **Bloque de Joubert Daniel Álvarez: 1:48 de voz** (1:04 a 2:59)
 
-Lo usan los consultores de Multiaservi, que hoy arman cada propuesta en hojas de cálculo antes de que pase por la alcaldía y el Concejo. Cada escenario nuevo se rehace a mano y cada tarifa debe explicarse en palabras simples.
+## 3. Aspectos éticos y legales
 
-Proponemos un motor de escenarios y un modelo que estima la probabilidad de pago de cada predio, servidos por una API y una aplicación web. Al Concejo llega un escenario congelado, no el simulador.
+**1:04 · Joubert Daniel Álvarez**
 
-> **Bloque de Nicolas Bedoya Figueroa: 1:27 de voz** (1:23 a 2:54)
+Los datos catastrales vinculan predios con personas. Por eso el archivo de análisis no tiene nombres ni documentos, ninguna salida muestra un predio individual, y el motor respeta los topes legales al aumento del impuesto.
 
-**1:23 · Nicolas Bedoya Figueroa**
+## 4. Enfoque analítico
 
-En el prototipo se fijan tarifas y límites, se ven las alertas y los indicadores, y se lee el resultado en palabras simples.
+**1:22 · Joubert Daniel Álvarez**
 
-## 3. Aspectos éticos y legales (heredado de la primera entrega, pendiente de aprobación)
+Dos preguntas guían el trabajo. La primera, qué tarifas y límites acercan el impuesto al pleno sin un choque excesivo, la responde el motor de escenarios. La segunda, qué tan bien se anticipa si un predio pagará, es una clasificación binaria con tres algoritmos, evaluada con ROC-AUC, pérdida logarítmica y calibración, frente a repetir el pago de 2025.
 
-**1:33 · Nicolas Bedoya Figueroa**
+## 5. Recolección de datos
 
-Los datos catastrales vinculan predios con personas. Por la Ley 1581, el archivo de análisis no tiene nombres ni documentos, y ninguna salida muestra un predio individual. Lo público es la decisión, no los registros: al Concejo llegan agregados explicables, con el recaudo esperado como una estimación. El motor respeta los topes legales al aumento del impuesto, y el modelo de pago solo estima el recaudo agregado: no señala a ningún contribuyente.
+**1:52 · Joubert Daniel Álvarez**
 
-## 4. Enfoque analítico (heredado de la primera entrega, pendiente de aprobación)
+Los datos vienen del levantamiento catastral, en el modelo LADM-COL, y de la facturación del predial de 2025 y 2026. Se unen por número predial en un archivo de 22 220 predios, sin datos personales.
 
-**2:07 · Nicolas Bedoya Figueroa**
+## 6. Entendimiento de los datos
 
-Primera pregunta: qué tarifas y límites acercan el impuesto al pleno sin un choque excesivo en la cola. La responde el motor de escenarios: recorre una malla de escenarios, muestra la frontera entre convergencia y choque, y se valida reproduciendo el impuesto de 2026.
+**2:10 · Joubert Daniel Álvarez**
 
-Segunda: qué tan bien se anticipa si un predio pagará. Es una clasificación binaria con tres algoritmos: regresión logística, árbol de decisión y gradient boosting, evaluados con ROC-AUC, log-loss y calibración, frente a repetir el pago de 2025. Con esas probabilidades, el recaudo esperado es la suma de cada impuesto por su probabilidad de pago.
+Al entender los datos encontramos un avalúo muy asimétrico, que depende sobre todo del tamaño, y un impuesto muy concentrado: el 1 % de los predios con mayor impuesto factura casi la mitad del total. Y el historial de 2025 domina el pago: pagó el 80 % de quienes pagaron y casi nadie de quienes no. La incertidumbre está en los predios sin registro. La bitácora de calidad registra 32 problemas, sobre todo valores de relleno, que pasan a faltantes con un indicador.
 
-> **Bloque de Joubert Daniel Álvarez: 1:27 de voz** (2:55 a 4:25)
+## 7. Conclusiones iniciales
 
-## 5. Recolección de datos (heredado de la primera entrega, pendiente de aprobación)
+**2:46 · Joubert Daniel Álvarez**
 
-**2:55 · Joubert Daniel Álvarez**
+En síntesis, los datos alcanzan para las dos preguntas: la facturación cubre el 87 % del levantamiento, y el historial de pago es una base sólida para el recaudo esperado.
 
-Los datos vienen de dos fuentes. La principal es el levantamiento catastral en el modelo LADM-COL: lo cargamos en PostgreSQL y lo podamos de 217 a 45 tablas útiles. La segunda es la facturación del predial: de ella solo tomamos el impuesto de 2026 y si el predio pagó en 2025 y 2026. Todo se une por número predial en un archivo de 22 220 predios, sin datos personales y con su diccionario de datos.
-
-## 6. Entendimiento de los datos (heredado de la primera entrega, pendiente de aprobación)
-
-**3:35 · Joubert Daniel Álvarez**
-
-En el notebook de entendimiento analizamos los 22 220 predios. Como los regímenes se valoran distinto, el análisis del avalúo usa 16 705 predios individuales con construcción, el 75 % del total.
-
-El avalúo es muy asimétrico: la mediana es de 236 millones de pesos, y en escala logarítmica queda casi simétrico. Y el catastro anterior estaba desactualizado: el 64 % de los predios cambió su número predial, y el 10 % son nuevos.
-
-En lo multivariado, el avalúo depende casi solo del tamaño: el primer componente principal, que es el tamaño, explica la mitad de la varianza y se correlaciona 0,92 con el avalúo.
-
-> **Bloque de Daniel Felipe Triviño Santana: 1:21 de voz** (4:25 a 5:50)
-
-**4:25 · Daniel Felipe Triviño Santana**
-
-La bitácora de calidad registra 31 problemas. Los más grandes son valores de relleno: una fecha de visita repetida en 9 010 predios y el año 2000 en 3 322. Se marcan como faltantes, y ninguno impide el análisis.
-
-Con la facturación, el impuesto se concentra en la cola: el 10 % de los predios con mayor impuesto factura el 81 % del total.
-
-Y el historial anticipa el pago: pagó en 2026 el 80 % de quienes pagaron en 2025, y casi nadie de quienes no. La incertidumbre está en los predios sin registro de 2025, la curva amarilla.
-
-Así, los datos alcanzan: 19 150 predios facturados, con avalúo, destinación, zona y régimen, para el motor y para el modelo.
-
-## 7. Conclusiones iniciales (heredado de la primera entrega, pendiente de aprobación)
-
-**5:29 · Daniel Felipe Triviño Santana**
-
-En síntesis: se factura la mitad del impuesto pleno, el choque se concentra en pocos predios y el historial de pago es una base sólida para el recaudo esperado. Para la entrega final: validar el motor con las tarifas vigentes, comparar los tres modelos y construir la API y la aplicación. Gracias.
-
-> **Bloque de Nicolas Bedoya Figueroa: 0:25 de voz** (5:52 a 6:19)
+> **Bloque de Nicolas Bedoya Figueroa: 2:40 de voz** (3:01 a 5:44)
 
 ## 8. Preparación de datos
 
-**5:52 · Nicolas Bedoya Figueroa**
+**3:01 · Nicolas Bedoya Figueroa**
 
-Pendiente: qué predios entran al modelo y qué se predice.
+Para preparar los datos partimos de los 22 220 predios del levantamiento. El modelo usa los 18 802 predios privados que Hacienda facturó en 2026: sin vías, bienes de uso público ni predios públicos, que suelen estar exentos. Lo que predecimos es si cada predio ya había pagado su impuesto de 2026 al corte de septiembre. El 65 % lo había hecho.
 
-Pendiente: cómo se limpiaron los datos y qué características nuevas se crearon.
+Separamos dos tipos de transformación. Las reglas fijas, como pasar a faltante los valores de relleno o crear características nuevas, no aprenden nada de los datos y se aplican antes de partirlos. Lo que sí aprende de los datos, como las medianas para imputar, las categorías del one-hot o la estandarización, se ajusta solo con entrenamiento, para no filtrar información de validación ni de prueba.
 
-Pendiente: las transformaciones que se ajustan solo con entrenamiento.
+Construimos 25 características conocidas antes del pago. La más fuerte es el historial de 2025, con una categoría propia para los predios sin registro. Las demás describen el valor y el tamaño del predio, en escala logarítmica; el edificio, con los pisos y el terreno de la matriz en la propiedad horizontal; y al dueño: cuántos predios tiene y cómo pagaron sus otros predios el año anterior.
+
+Y un hallazgo que cambió el modelo: el impuesto facturado parecía la mejor variable, pero en unas pocas tarifas exactas pagaban casi todos o casi nadie. Todo indica que el valor registrado cambia cuando el predio paga. Usarlo sería predecir con información posterior al pago, así que quedó fuera del modelo. Solo lo conservamos para calcular el recaudo esperado.
 
 ## 9. Estrategia de validación
 
-**6:08 · Nicolas Bedoya Figueroa**
+**4:47 · Nicolas Bedoya Figueroa**
 
-Pendiente: cómo se entrenan y se eligen los modelos. Pendiente: la partición en entrenamiento, validación y prueba, y que conserva la distribución original.
+Para validar, partimos los predios en 70 % para entrenar, 15 % para validar y 15 % para la prueba final. Pero no al azar: hay dueños con cientos de predios que pagan todos o no paga ninguno. Si un mismo dueño queda a los dos lados, el modelo acierta por reconocerlo, no por haber aprendido. Por eso cada dueño grande va entero a un solo subconjunto.
 
-> **Bloque de Joubert Daniel Álvarez: 0:17 de voz** (6:21 a 6:38)
+Esa decisión cambia la evaluación. Con una partición al azar, la regresión logística y el árbol parecían mejores que la línea base; con la partición por dueño, su pérdida logarítmica queda igual a la de la línea base. Los tres subconjuntos conservan la tasa de pago y la composición del conjunto original. Con validación elegimos los modelos, y la prueba se usa una sola vez, al final: así, su cifra es una estimación honesta de lo que el modelo hará con datos nuevos.
+
+> **Bloque de Daniel Felipe Triviño Santana: 1:43 de voz** (5:46 a 7:29)
 
 ## 10. Construcción y evaluación del modelo
 
-**6:21 · Joubert Daniel Álvarez**
+**5:46 · Daniel Felipe Triviño Santana**
 
-Pendiente: los tres algoritmos y los hiperparámetros que se probaron.
+Probamos tres algoritmos con distintos hiperparámetros: regresión logística, un árbol de decisión y gradient boosting, cien conjuntos en total. Los comparamos con la línea base, la tasa de pago de cada grupo del historial, y elegimos por la pérdida logarítmica en validación, con una regla fijada antes de ver los resultados.
 
-Pendiente: el mejor modelo en prueba, frente a repetir el pago de 2025.
+El gradient boosting fue el único que superó a la línea base en validación. En prueba, que usamos una sola vez, ordena mejor el riesgo de no pago: un ROC-AUC de 0,80 frente a 0,76, y encuentra al 54 % de los predios que no pagan, frente al 39 % de la línea base.
 
-Pendiente: qué aprende el modelo, dónde se equivoca y qué lo mejoraría.
+Pero sus probabilidades no son mejores: su pérdida logarítmica queda igual a la de la línea base, y su recaudo esperado se queda 3,9 % por debajo de lo pagado, frente a 0,9 % de la línea base. Por eso proponemos usarlo para priorizar el cobro, y la tasa por grupo para el recaudo de los escenarios.
 
-> **Bloque de Daniel Felipe Triviño Santana: 0:12 de voz** (6:40 a 7:49)
+¿Y un modelo más complejo? Con árboles más grandes, el gradient boosting mejoraba apenas una centésima en validación, a cambio de más sobreajuste, y la partición por dueño ya nos había mostrado cuánto se infla una evaluación optimista. Por eso nos quedamos con el conjunto elegido.
+
+El modelo aprende sobre todo del historial y del dueño: cuántos predios tiene y cómo pagaron los demás. Mejoraría con fechas de pago y cartera, con un identificador anonimizado del dueño y eligiendo los hiperparámetros con validación cruzada por dueño.
+
+> **Bloque de Joubert Daniel Álvarez: 0:59 de voz** (7:31 a 8:58)
 
 ## 11. Producto de datos
 
-**6:40 · Daniel Felipe Triviño Santana**
+**7:31 · Joubert Daniel Álvarez**
 
-Pendiente: los componentes del producto y cómo se conectan.
+El producto junta cuatro piezas: el motor de escenarios y el modelo de pago, servidos por una API en FastAPI, y una aplicación web en Dash. Todo lo que muestra es agregado: ningún predio individual.
 
-> **Grabación de la aplicación: 60 s** (6:45 a 7:45). Recorrido por un escenario en el navegador: tarifas, alertas, indicadores, recaudo esperado y exportación. Al montar el video, la grabación reemplaza el marco amarillo y este texto se dice sobre ella.
+> **Grabación de la aplicación: 60 s** (7:48 a 8:48). Recorrido por un escenario en el navegador: tarifas, alertas, indicadores, recaudo esperado y exportación. Al montar el video, la grabación reemplaza el marco amarillo y este texto se dice sobre ella.
 
-Pendiente: lo que se dice mientras se ve la grabación de la aplicación.
+En la aplicación, el consultor parte de un escenario y ajusta las tarifas por destino y avalúo, y los límites de crecimiento. Al instante ve las alertas de legalidad, progresividad y vivienda de menor avalúo, los dos indicadores, el recaudo esperado y una lectura en palabras simples. Puede comparar escenarios y exportar el elegido, congelado y con su código de versión, para el Concejo. También puede probar un predio hipotético para explicar cómo cambiaría su impuesto.
 
-Pendiente: cómo se despliega el producto.
+Y el modelo se puede cambiar sin tocar el código: basta reemplazar su archivo y recargarlo desde la aplicación, que muestra cuál está activo y sus métricas.
 
-> **Bloque de Gabriel Bejarano: 0:27 de voz** (7:51 a 8:21)
+> **Bloque de Gabriel Bejarano: 2:34 de voz** (8:59 a 11:39)
+
+**8:59 · Gabriel Bejarano**
+
+Para desplegarlo usamos Docker: una imagen sin datos, que los lee en solo lectura, y otra con datos sintéticos para probarlo en cualquier equipo. Lo desplegamos en Google Cloud Run como prueba de concepto, con la API oculta detrás de la aplicación. Cualquier evaluador puede levantarlo con un solo comando de Docker Compose.
 
 ## 12. Retroalimentación de la organización
 
-**7:51 · Gabriel Bejarano**
+**9:22 · Gabriel Bejarano**
 
-Pendiente: las interacciones con Multiaservi y lo que se acordó en cada una.
+*[Texto simulado, pendiente de escribir]* Durante el semestre tuvimos tres reuniones con Multiaservi. En la primera, el 17 de octubre, acordamos el alcance: escenarios de tarifas para 2027 y el recaudo esperado, siempre con cifras agregadas. En la segunda revisamos los avances del modelo y del producto, y la consultora pidió validar el motor con el acuerdo de tarifas vigente y aclarar qué valor registra la facturación.
 
-Pendiente: qué opinó la organización del producto y qué sigue.
+*[Texto simulado, pendiente de escribir]* Esas conversaciones cambiaron el proyecto: le dimos prioridad a las alertas de legalidad y de vivienda de menor avalúo, que son las que más pesan en el Concejo, y a la exportación de un escenario congelado para sustentar la decisión.
+
+*[Texto simulado, pendiente de escribir]* En la presentación final, la consultora valoró poder comparar escenarios en minutos y explicar cada tarifa en palabras simples. Como próximos pasos acordamos validar el motor con el impuesto de 2026 y probar el producto con datos de pago actualizados antes de llevar una propuesta al Concejo. Cada reunión quedó registrada en la bitácora de interacciones.
 
 ## 13. Conclusiones
 
-**8:02 · Gabriel Bejarano**
+**10:26 · Gabriel Bejarano**
 
-Pendiente: los resultados más relevantes y si se cumplieron los objetivos.
+En conclusión, el producto cumple su objetivo: compara escenarios con los dos indicadores y las alertas, y estima el recaudo esperado. El modelo ordena bien el riesgo de no pago, aunque para el recaudo basta la tasa de pago por historial.
 
-Pendiente: las mayores dificultades y qué datos darían mejores resultados. Pendiente: cómo cambiarían los KPIs con el producto en uso y si el modelo basta para resolver el problema.
+Las mayores dificultades fueron la fuga de información en el impuesto facturado y los dueños con cientos de predios, que nos obligaron a partir los datos por dueño. Con fechas de pago, cartera y un identificador del dueño, el modelo mejoraría.
+
+¿Basta el mejor modelo? Para priorizar el cobro aporta: encuentra más predios que no pagarán que la línea base. Para el recaudo de los escenarios no hace falta, porque la tasa por historial es igual de buena. Lo que más falta no es un algoritmo mejor, sino mejores datos.
+
+*[Texto simulado, pendiente de escribir]* Con el producto en uso, la consultora podría acercar el impuesto facturado al pleno en cada vigencia, eligiendo un escenario que mantenga el aumento en la cola por debajo del umbral que fije la administración, y sustentarlo ante el Concejo con cifras verificables. Gracias.
