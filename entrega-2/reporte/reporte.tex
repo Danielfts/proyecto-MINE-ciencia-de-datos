@@ -52,7 +52,7 @@
 \usepackage{float}
 
 % Diagrama de bloques de la preparación (sección 8), dibujado con TikZ
-\usetikzlibrary{positioning,arrows.meta}
+\usetikzlibrary{positioning,arrows.meta,fit}
 
 % Espacio fijo por sección: ver espacio.tex y la tabla de espacios más abajo
 \input{espacio}
@@ -559,34 +559,89 @@ anonimizado del dueño, y la confirmación con Hacienda del impuesto que registr
 % El prototipo funcional con el mejor modelo, la API REST, la aplicación web y/o el
 % dashboard. El mecanismo de despliegue. El diagrama de arquitectura
 % (entrega-2/diagramas/arquitectura.mmd).
-% --- Prototipo y arquitectura (Joubert, issue #8): cerca de una página -----------
-Pendiente: el prototipo y su arquitectura, con enlace a
-\repo{entrega-2/producto/README.md}{la carpeta del producto}.
+% Versión para gerencia: qué hace el producto, cómo está armado, cómo corre y cómo se
+% publica. El detalle técnico está en la carpeta del producto y en la guía de despliegue.
+\textit{Transición predial 2027} es una aplicación web para los consultores de Multiaservi: en
+segundos calcula el impuesto 2027 de cada predio bajo un escenario de tarifas y límites, y lo
+traduce a los indicadores de la sección~1. Reúne los cuatro componentes comprometidos: un motor
+de escenarios, el modelo de pago de la sección~\ref{sec:modelos}, una API y la aplicación web
+(figura~\ref{fig:arquitectura}; detalle en la \repo{entrega-2/producto/README.md}{carpeta del
+producto}).
 
-% --- Despliegue (Gabriel, issue #9): cerca de media página ----------------------
-\textbf{Despliegue.} La API y la aplicación van en una
-\repo{entrega-2/producto/despliegue/Dockerfile}{imagen Docker} con dos variantes:
-\texttt{producto}, solo con el código, y \texttt{sinteticos}, con datos falsos y el árbol
-entrenado con ellos. Los datos reales y el modelo nunca entran a la imagen, porque identifican al
-municipio: se montan en solo lectura al ejecutar. En un equipo, Docker Compose levanta la API y la
-aplicación con los datos reales montados así y los puertos publicados solo en
-\texttt{127.0.0.1}. En Google Cloud Run, un solo servicio recibe las peticiones en la aplicación
-y corre la API a su lado como contenedor auxiliar (\textit{sidecar}), sin exponerla a internet;
-con datos reales, los lee de un bucket privado en solo lectura. Los
-\repo{entrega-2/producto/datos_sinteticos.py}{datos sintéticos} tienen el esquema exacto del
-archivo real y valores aleatorios: sirven para desplegar y probar el producto, y sus cifras no
-describen al municipio. Con ellos, un evaluador lo levanta solo con Docker, como detalla el
-\repo{entrega-2/producto/despliegue/README.md}{README del despliegue}:
-{\small
-\begin{verbatim}
-docker compose -f entrega-2/producto/despliegue/docker-compose.yml \
-  -f entrega-2/producto/despliegue/docker-compose.sinteticos.yml \
-  up --build -d
-\end{verbatim}
-}
-\noindent Cloud Run fue una prueba de concepto: estuvo arriba unas horas para la sustentación y
-luego se bajó. La aplicación corre con el servidor de desarrollo de Flask, suficiente para una
-demostración; un uso real pediría uno de producción, como gunicorn.
+\textbf{Qué ve el usuario.} Una pantalla con las cinco zonas del wireframe de la sección~2:
+tarifas y límites; alertas de los guardrails; indicadores, con el recaudo esperado según el
+modelo; la lectura del escenario en lenguaje llano, y gráficas frente a 2026. Parte de cuatro
+escenarios de ejemplo, permite compararlos y exporta el elegido, congelado, para el Concejo. Una
+segunda pestaña simula un predio hipotético. Toda salida es agregada: la aplicación no muestra
+predios individuales ni datos personales.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      caja/.style={draw, rectangle, align=center, font=\footnotesize, text width=2.55cm,
+        minimum height=1.0cm, inner sep=3pt,
+        execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+      dato/.style={caja, fill=black!10},
+      clave/.style={caja, fill=amarillo},
+      grupo/.style={draw, dashed, inner sep=5pt},
+      flecha/.style={-{Latex[length=2mm]}, thick},
+      node distance=0.45cm and 0.5cm]
+    % Fila superior: el servicio en producción
+    \node[caja] (u) {Consultora y alcaldía, en el navegador};
+    \node[clave, right=0.7cm of u] (app) {Aplicación web: escenarios y alertas};
+    \node[caja, right=of app] (api) {API: responde solo cifras agregadas};
+    \node[caja, right=of api, yshift=0.7cm] (mot) {Motor de escenarios};
+    \node[caja, right=of api, yshift=-0.7cm] (mod) {Modelo de pago};
+    \node[grupo, fit=(app)(api)(mot)(mod),
+      label={[font=\footnotesize\bfseries]above:Google Cloud Run: un solo servicio}] (cr) {};
+    \node[dato, right=0.7cm of mot, yshift=-0.7cm] (bd) {Almacenamiento privado: predios y modelo};
+    \draw[flecha] (u) -- (app);
+    \draw[flecha] (app) -- (api);
+    \draw[flecha] (api) -- (mot);
+    \draw[flecha] (api) -- (mod);
+    \draw[flecha] (bd.west) -- (cr.east |- bd.west);
+    % Fila inferior: integración y despliegue
+    \node[caja, below=2.0cm of u] (git) {Código en GitHub};
+    \node[caja, right=of git] (cb) {Cloud Build construye la imagen, sin datos};
+    \node[caja, right=of cb] (ar) {Artifact Registry guarda cada versión};
+    \node[caja, right=of ar] (rev) {Cloud Run publica una nueva revisión};
+    \node[dato, right=of rev] (nb) {Notebooks entrenan el modelo, fuera de línea};
+    \node[grupo, fit=(git)(cb)(ar)(rev),
+      label={[font=\footnotesize\bfseries]below:Integración y despliegue (CI/CD)}] (ci) {};
+    \draw[flecha] (git) -- (cb);
+    \draw[flecha] (cb) -- (ar);
+    \draw[flecha] (ar) -- (rev);
+    \draw[flecha] (rev.north) -- (rev.north |- cr.south);
+    \draw[flecha, dashed] (nb.north) -- (nb.north |- bd.south);
+  \end{tikzpicture}
+  \caption{Arquitectura del producto. En amarillo, lo que usa la consultora; en gris, los datos
+    del municipio, que no se publican.}
+  \label{fig:arquitectura}
+\end{figure}
+
+\textbf{Cómo corre.} Un solo servicio en Google Cloud Run: la aplicación recibe al usuario y
+consulta a la API, que corre a su lado y no queda expuesta a internet. No hay un motor de base de
+datos: los predios y el modelo entrenado son dos archivos en un almacenamiento privado de Google
+Cloud, que la API lee en solo lectura y carga en memoria al arrancar. Para unos 19\,000 predios
+basta, y evita administrar y asegurar una base de datos. Sin uso, el servicio se apaga solo y no
+genera costo de cómputo; con uso, crece hasta tres instancias.
+
+\textbf{Integración y despliegue (CI/CD).} El código vive en GitHub. Para publicar una versión, un
+script construye la imagen del producto en Cloud Build, solo con el código y nunca con los datos;
+la guarda versionada en Artifact Registry y la publica como una nueva revisión de Cloud Run, y la
+anterior queda disponible para volver atrás. Hoy ese paso se lanza a mano; el siguiente es
+dispararlo en cada cambio de la rama principal, con pruebas automáticas antes de publicar. El
+modelo se entrena aparte, con los notebooks, y se sube al almacenamiento privado: cambiar de modelo
+no exige tocar el código.
+
+\textbf{Estado y límites.} Para depurar la aplicación se usaron datos de prueba, con la
+estructura del archivo real pero cifras inventadas; para la presentación de resultados a
+Multiaservi, el producto quedó desplegado en Cloud Run con los datos reales del municipio y el
+modelo elegido. La \repo{entrega-2/producto/despliegue/README.md}{guía de despliegue} explica cómo
+reproducirlo. Antes
+de un uso real faltan tres cosas: validar con Hacienda las tarifas de los escenarios de ejemplo,
+que hoy son de referencia; servir la aplicación con un servidor de producción, y agregar un
+control de acceso propio.
 
 \end{espacio}
 
