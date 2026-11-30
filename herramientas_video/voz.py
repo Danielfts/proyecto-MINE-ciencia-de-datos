@@ -188,20 +188,45 @@ class ServicioGemini(SpeechService):
 class ServicioGrabaciones(SpeechService):
     """La voz grabada por los integrantes, ya cortada en un clip por paso del guion.
 
-    La carpeta trae un indice.json que asocia el texto de cada narrar() con su clip.
-    Cada paso dura lo que dura su clip, así que las animaciones siguen a la grabación.
+    La carpeta trae un indice.json que asocia el texto de cada narrar() con su clip
+    (lo escribe herramientas_video/cortar_grabaciones.py). Cada paso dura lo que dura su
+    clip, así que las animaciones siguen a la grabación.
+
+    Para montar el video por partes, un paso sin grabación usa el clip de Gemini en
+    caché con ese mismo texto (de cualquier voz) y, si no lo hay, silencio con la
+    duración estimada. Con VOZ_ESTRICTO=1, un paso sin grabación es un error.
     """
 
     def __init__(self, carpeta, **kwargs):
         initialize_speech_service(self, {**kwargs, "cache_dir": carpeta})
-        self.indice = json.loads((Path(carpeta) / "indice.json").read_text(encoding="utf-8"))
+        indice = Path(carpeta) / "indice.json"
+        self.indice = json.loads(indice.read_text(encoding="utf-8")) if indice.exists() else {}
+        self.respaldo = {}
+        cache = CACHE_VOZ / "cache.json"
+        if cache.exists():
+            for entrada in json.loads(cache.read_text(encoding="utf-8")):
+                texto = " ".join(entrada["input_data"]["input_text"].split())
+                clip = CACHE_VOZ / entrada["original_audio"]
+                if clip.exists():
+                    self.respaldo[texto] = str(clip)
+        self.silencio = ServicioSilencio(cache_dir=str(CACHE_SILENCIO))
 
     def generate_from_text(self, text, cache_dir=None, path=None, **kwargs):
         texto = " ".join(remove_bookmarks(text).split())
-        if texto not in self.indice:
+        if texto in self.indice:
+            return {"input_text": text, "input_data": {"input_text": texto, "service": "grabaciones"},
+                    "original_audio": self.indice[texto]}
+        if os.getenv("VOZ_ESTRICTO"):
             raise RuntimeError(f"Sin grabación para: {texto[:60]!r}")
-        return {"input_text": text, "input_data": {"input_text": texto, "service": "grabaciones"},
-                "original_audio": self.indice[texto]}
+        if texto in self.respaldo:
+            logger.warning(f"Sin grabación; voz de prototipo para: {texto[:50]!r}")
+            return {"input_text": text, "input_data": {"input_text": texto, "service": "respaldo_gemini"},
+                    "original_audio": self.respaldo[texto]}
+        logger.warning(f"Sin grabación ni voz de prototipo; silencio para: {texto[:50]!r}")
+        CACHE_SILENCIO.mkdir(parents=True, exist_ok=True)
+        resultado = self.silencio.generate_from_text(text, cache_dir=str(CACHE_SILENCIO))
+        resultado["original_audio"] = str(CACHE_SILENCIO / resultado["original_audio"])
+        return resultado
 
 
 def crear_servicio():
