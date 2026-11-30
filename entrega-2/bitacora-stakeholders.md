@@ -12,7 +12,7 @@ Actividad 12 de la entrega final (15 %). El enunciado pide una bitácora de al m
 | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-10-17 | Videollamada, grabada en pantalla (23:41) | Representante de la consultora (especialista tributario); Daniel Felipe Triviño Santana y Joubert Daniel Álvarez | Problemática, objetivos y KPIs, producto de apoyo a la decisión, enfoque analítico, confidencialidad | La organización considera el proyecto útil y realista; el municipio no se nombra y los datos se trabajan con lo mínimo necesario |
 | 2 | 2026-11-29 | Videollamada por Zoom (11:36) | Representante de la consultora (especialista tributario); Daniel Felipe Triviño Santana, Joubert Daniel Álvarez y Gabriel Bejarano | Demostración del producto desplegado: simulador de escenarios y perfil hipotético con el modelo de pago | Presentación final de resultados y del producto. Corregir cómo se muestran los rangos de avalúo; el despliegue es temporal |
-| 3 | Pendiente | | | | |
+| 3 | 2026-08 a 2026-11 | Trabajo conjunto y correo, en los proyectos del predial de la consultora | Representante de la consultora (especialista tributario); Daniel Felipe Triviño Santana | Datos de catastro, facturación y cartera; reporte y mapa con simulación para el cliente; propuestas de tarifas para 2027 | Comparar propuestas contra el acuerdo vigente, con la progresividad como criterio; datos sin información personal |
 
 ## Interacciones
 
@@ -69,7 +69,19 @@ Plantilla: una sección por interacción, en orden de fecha.
 - **Próximos pasos:** ajustar la presentación de los rangos; con más datos y decisiones, mejorar el modelo para un uso real.
 - **Evidencia:** grabación de Zoom, chat (el enlace a la aplicación) y transcripción automática, en [evidencias/](evidencias/README.md); no se suben al repositorio.
 
-### 3. Pendiente
+### 3. 2026-08 a 2026-11 — Trabajo con la consultora en sus proyectos del predial
+
+- **Medio:** trabajo conjunto y correo, en los proyectos del impuesto predial que la consultora adelantó durante el semestre en varios municipios, entre ellos el del proyecto.
+- **Participantes:** por la organización, el mismo representante de la consultora, que dirige esos proyectos. Por el equipo, Daniel Felipe Triviño Santana, que trabaja en ellos con la consultora.
+- **Propósito:** no fueron reuniones del curso. Es el trabajo de la consultora del que salieron los datos, la problemática y la idea del producto, y en el que se hicieron versiones más completas de lo que el curso redujo a un prototipo.
+- **Temas e hitos:**
+  - *Datos y problemática (agosto a noviembre):* la consultora pide a las secretarías de Hacienda y de Planeación de sus clientes las bases de catastro, facturación y cartera del predial, y el representante las remite para el análisis: el 27 de agosto, la cartera del predial de un municipio, para la línea de apoyo al cobro persuasivo; el 14 y el 26 de noviembre, las bases de otros dos procesos.
+  - *Producto (11 a 19 de noviembre):* para el municipio del proyecto se preparó el reporte del predial 2026 para el cliente y un mapa interactivo de los predios con una vista de simulación, en la que se edita una política tarifaria y se ve su efecto: la versión completa de lo que el curso convirtió en el motor de escenarios y la aplicación web.
+  - *Enfoque analítico (15 a 28 de noviembre):* propuestas de tarifas para 2027 frente al acuerdo vigente, entre ellas una simplificada y una progresiva, con sus alivios; el 28 de noviembre se enviaron al representante las estructuras de los tres escenarios (el acuerdo vigente y las dos propuestas) para su revisión.
+- **Acuerdos:** las propuestas se comparan contra el acuerdo vigente, con la progresividad como criterio; los datos se piden sin información personal de los propietarios, solo con el número predial para cruzar catastro y facturación (correo del 27 de noviembre); el análisis de la cartera apoya la estrategia de recaudo.
+- **Cambios al proyecto que salieron de aquí:** los escenarios del producto (mantener lo vigente, una transición progresiva, llegar al tope legal y no aplicar topes) y el guardrail de progresividad siguen esa forma de comparar; la minimización de datos personales es la misma; el uso del modelo para priorizar el cobro (sección 10 del reporte) responde a la línea de cobro persuasivo de la consultora.
+- **Próximos pasos:** validar las tarifas del motor del producto con las del acuerdo vigente, que la consultora ya tiene transcritas.
+- **Evidencia:** los correos con el representante en la cuenta institucional de la consultora (27 de agosto; 14, 26, 27 y 28 de noviembre) y el historial del repositorio privado de esos proyectos (91 commits entre el 31 de octubre y el 27 de noviembre). No se suben porque identifican a los municipios.
 
 ## Presentación final de resultados
 
