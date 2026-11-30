@@ -18,7 +18,7 @@ Fecha límite: **domingo 29 de noviembre de 2026, 11:59 PM**. Los pendientes est
 | Bitácora de interacciones con la organización | 12 (15 %) | [bitacora-stakeholders.md](bitacora-stakeholders.md) | Al menos 3 interacciones |
 | Evidencias de las interacciones (grabaciones) | 12 | [evidencias/](evidencias/README.md) | No se suben: solo el README |
 | Conclusiones | 13 (15 %) | Sección 13 del reporte | |
-| Video de sustentación (YouTube) | Todas | Fuente en [video/](video/) | 12 minutos, con participación similar de todos |
+| Video de sustentación (YouTube) | Todas | [youtu.be/OlYGXivMl0o](https://youtu.be/OlYGXivMl0o); fuente en [video/](video/) | 12 minutos, con participación similar de todos |
 | Guion del video | | [video/guion.md](video/guion.md) | |
 | Diapositivas del video | | `video/diapositivas.pptx` y `.pdf` (se generan) | |
 | Declaración de uso de IA | | [../uso-de-ia/entrega-2/USO_DE_IA.md](../uso-de-ia/entrega-2/USO_DE_IA.md) | |

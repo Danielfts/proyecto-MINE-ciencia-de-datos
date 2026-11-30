@@ -102,18 +102,18 @@ Lista de pendientes derivada del enunciado ([Proyecto Final.pdf](Proyecto%20Fina
 
 ### 12. Retroalimentación por parte de la organización (15%)
 
-- [ ] Bitácora con al menos 3 interacciones con los stakeholders durante el semestre
-- [ ] Registrar los acuerdos sobre problemática, producto de datos, enfoque analítico y resultados
-- [ ] Presentar los resultados y el producto a los stakeholders, y recoger retroalimentación y próximos pasos
+- [x] Bitácora con al menos 3 interacciones con los stakeholders durante el semestre
+- [x] Registrar los acuerdos sobre problemática, producto de datos, enfoque analítico y resultados
+- [x] Presentar los resultados y el producto a los stakeholders, y recoger retroalimentación y próximos pasos
 
 ### 13. Conclusiones (15%)
 
-- [ ] Resumen ejecutivo con los resultados más relevantes
-- [ ] ¿Se cumplieron los objetivos del proyecto?
-- [ ] ¿Cuáles fueron las mayores dificultades durante el desarrollo?
-- [ ] ¿Cómo se impactarían los KPIs una vez el producto sea usado por usuarios reales?
-- [ ] ¿Qué condiciones deberían tener los datos para obtener mejores resultados?
-- [ ] ¿El mejor modelo es suficiente para resolver el problema u oportunidad?
+- [x] Resumen ejecutivo con los resultados más relevantes
+- [x] ¿Se cumplieron los objetivos del proyecto?
+- [x] ¿Cuáles fueron las mayores dificultades durante el desarrollo?
+- [x] ¿Cómo se impactarían los KPIs una vez el producto sea usado por usuarios reales?
+- [x] ¿Qué condiciones deberían tener los datos para obtener mejores resultados?
+- [x] ¿El mejor modelo es suficiente para resolver el problema u oportunidad?
 
 ### 14. Autoevaluación y evaluación grupal (10%)
 
@@ -121,8 +121,8 @@ Lista de pendientes derivada del enunciado ([Proyecto Final.pdf](Proyecto%20Fina
 
 ### Formato de entrega
 
-- [ ] Reporte PDF incremental: incluye los resultados de la primera entrega ajustados según las recomendaciones recibidas (ver [entrega-1/retroalimentacion.md](entrega-1/retroalimentacion.md))
-- [ ] Reporte PDF ejecutivo: una columna, Arial 12, máx. 12 páginas, sin portada ni tabla de contenidos, con enlaces al repositorio
-- [ ] Video de sustentación ejecutiva en YouTube, máx. 12 minutos, con participación similar de todos los integrantes
-- [ ] Diapositivas incluidas en el repositorio
-- [ ] README y declaración de uso de IA actualizados
+- [x] Reporte PDF incremental: incluye los resultados de la primera entrega ajustados según las recomendaciones recibidas (ver [entrega-1/retroalimentacion.md](entrega-1/retroalimentacion.md))
+- [x] Reporte PDF ejecutivo: una columna, Arial 12, máx. 12 páginas, sin portada ni tabla de contenidos, con enlaces al repositorio
+- [x] Video de sustentación ejecutiva en YouTube, máx. 12 minutos, con participación similar de todos los integrantes
+- [x] Diapositivas incluidas en el repositorio
+- [x] README y declaración de uso de IA actualizados
