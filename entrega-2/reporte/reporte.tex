@@ -737,7 +737,51 @@ entrega, y, para un uso real, validar las tarifas con Hacienda y mejorar el mode
 % ¿Cuáles fueron las mayores dificultades? ¿Cómo se impactarían los KPIs con el
 % producto en uso real? ¿Qué condiciones deberían tener los datos para obtener
 % mejores resultados? ¿El mejor modelo es suficiente para resolver el problema?
-Pendiente: el resumen ejecutivo y la respuesta a las cinco preguntas del enunciado.
+\textbf{Resumen.} El producto funciona y está desplegado: el motor calcula en una fracción de
+segundo el impuesto 2027 de los 18\,802 predios bajo cualquier escenario, con sus KPIs y
+guardrails; el modelo de pago estima el recaudo esperado, y la aplicación lo traduce a lenguaje
+llano para la consultora y lo exporta, congelado, para el Concejo. En prueba, el
+\textit{gradient boosting} ordena mejor el riesgo que la línea base (ROC-AUC de 0,805 frente a
+0,761) y encuentra al 54\,\% de los que no pagan, frente al 39\,\%, pero su recaudo esperado se
+aleja más de lo pagado ($-3{,}9$\,\% frente a $-0{,}9$\,\%).
+
+\textbf{¿Se cumplieron los objetivos?} En lo esencial, sí. El primer objetivo específico, estimar el
+IPU pleno y la brecha, está resuelto: en 2026 se facturó el 48\,\% del pleno. El segundo, simular y
+evaluar escenarios, también, con una salvedad: las tarifas de los escenarios son de referencia
+mientras no se validen con el acuerdo vigente. Y un hallazgo que la consultora puede usar:
+\textbf{ningún escenario cumple el guardrail de progresividad}. Los deciles 2 y 3 caen en el mismo
+rango de 0 a 100 millones y el tope de la vivienda de menor avalúo frena al 3; no se corrige con
+límites, sino rediseñando los rangos.
+
+\textbf{¿Cuáles fueron las mayores dificultades?} La fuga de información: el impuesto facturado
+parecía la mejor variable, pero cambia cuando el predio paga, y quedó fuera del modelo. Los
+dueños con cientos de predios, que inflaban la evaluación y obligaron a partir por dueño. Y los
+límites de los datos: el pago cortado en septiembre, el avalúo que difiere entre el catastro y
+Hacienda en el 6\,\% de los predios y la falta de las tarifas exactas del acuerdo en el motor.
+
+\textbf{¿Cómo se impactarían los KPIs?} Con la transición progresiva, el KPI~1 pasaría del 48 al
+71\,\% del pleno, con un aumento mediano de 48 millones en el 1\,\% de mayor impuesto (KPI~2) y un
+recaudo facturado 47\,\% mayor; cada escenario alternativo se evalúa en segundos, no en días de hojas
+de cálculo. El recaudo esperado se estimaría con un error cercano al 1\,\% usando la tasa por
+historial, y el cobro persuasivo se dirigiría a los predios con más riesgo: con la misma cantidad
+de gestiones, el modelo encuentra a más de los que no pagarán. Son cifras con tarifas de
+referencia: se confirman al validar el motor.
+
+\textbf{¿Qué datos darían mejores resultados?} Fechas de pago y cartera, para modelar cuándo se
+paga y no solo si se paga; un identificador anonimizado del dueño; el impuesto liquidado por
+Hacienda, que no cambie con el pago; un solo avalúo entre catastro y Hacienda; varias vigencias de
+historia, para validar en el tiempo, y las tarifas del acuerdo vigente.
+
+\textbf{¿El mejor modelo es suficiente?} Para priorizar el cobro, sí, como apoyo: ordena el riesgo
+mejor que el historial solo. Para el recaudo de los escenarios no hace falta: la tasa por historial
+es más precisa. La decisión de tarifas es determinista y política, y el producto la apoya sin
+tomarla; lo que más falta no es un algoritmo mejor, sino mejores datos.
+
+\begin{destacado}
+\textbf{Recomendación.} Validar el motor con el acuerdo vigente y rediseñar los rangos bajos antes
+de llevar una propuesta al Concejo; y, como pidió la organización, armonizar las normas del predial
+con las del catastro multipropósito.
+\end{destacado}
 
 \end{espacio}
 
