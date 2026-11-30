@@ -17,9 +17,9 @@ retroalimentación de la organización 15 % y conclusiones 15 %.
 
 Las secciones 1 a 7 resumen las de la primera entrega (unos dos minutos y medio): la nota
 de la entrega final no las pondera, así que el tiempo va a las secciones 8 a 13. Los
-pasos cuyo texto todavía no se puede escribir (los que dependen de las reuniones con la
-organización) llevan `simulado=True`: simulan lo que dirá la sección para medir el
-tiempo, y salen marcados en pantalla y en el guion.
+pasos cuyo texto todavía no se puede escribir llevarían `simulado=True` (simulan lo que
+dirá la sección para medir el tiempo y salen marcados en pantalla y en el guion); desde
+el 29 de noviembre ya no queda ninguno.
 """
 
 import importlib.util
@@ -690,45 +690,42 @@ class EntregaBase(primera.EntregaBase):
         self.limpiar()
 
     def acto_retroalimentacion(self):
-        # Peso en la nota: 15 %. Todo el texto es simulado: depende de las reuniones con
-        # Multiaservi (issues #5 y #6) y de la bitácora. Hay que reescribirlo con lo que se
-        # acuerde en ellas, con una duración parecida.
+        # Peso en la nota: 15 %. Resume las tres interacciones de la bitácora de
+        # stakeholders (entrega-2/bitacora-stakeholders.md) y la sección 12 del reporte.
         self.seccion("12. Retroalimentación de la organización")
         reuniones = primera.igualar(
-            primera.caja("17 de octubre", "alcance y datos", font_size=26),
-            primera.caja("28 de noviembre", "avances del modelo\ny del producto", font_size=26),
+            primera.caja("Agosto a noviembre", "proyectos de la\nconsultora", font_size=26),
+            primera.caja("17 de octubre", "validación de\nla propuesta", font_size=26),
             primera.caja("29 de noviembre", "presentación final", font_size=26, borde=C_AMARILLO),
         ).arrange(RIGHT, buff=0.9).move_to(UP * 0.6)
         flechas = VGroup(primera.flecha(reuniones[0], reuniones[1]), primera.flecha(reuniones[1], reuniones[2]))
         self.narrar(
             (
-                "Durante el semestre tuvimos tres reuniones con Multiaservi. En la primera, el 17 "
-                "de octubre, acordamos el alcance: escenarios de tarifas para 2027 y el recaudo "
-                "esperado, siempre con cifras agregadas.",
+                "Tuvimos tres interacciones con Multiaservi. La primera fue el trabajo de todo el "
+                "semestre en los proyectos del predial de la consultora: de ahí salieron los datos, "
+                "la problemática y una versión completa del producto, un mapa con simulación de "
+                "tarifas.",
                 lambda d: self.paso(d, FadeIn(reuniones[0], shift=UP * 0.2)),
             ),
             (
-                "En la segunda revisamos los avances del modelo y del producto, y la consultora "
-                "pidió validar el motor con el acuerdo de tarifas vigente y aclarar qué valor "
-                "registra la facturación.",
+                "En la reunión del 17 de octubre validamos la propuesta: la consultora la encontró "
+                "útil y realista, y pidió sustentarla en los principios constitucionales de "
+                "equidad y progresividad.",
                 lambda d: self.paso(d, GrowArrow(flechas[0]), FadeIn(reuniones[1], shift=UP * 0.2)),
             ),
             quien=DANIEL,
-            simulado=True,
         )
         self.narrar(
             (
-                "Esas conversaciones cambiaron el proyecto: le dimos prioridad a las alertas de "
-                "legalidad y de vivienda de menor avalúo, que son las que más pesan en el Concejo, "
-                "y a la exportación de un escenario congelado para sustentar la decisión.",
+                "También advirtió que las normas del predial y del catastro no están armonizadas; "
+                "por eso la progresividad y la legalidad son alertas del producto.",
                 lambda d: self.paso(d, Indicate(reuniones[1], color=C_AMARILLO)),
             ),
-            simulado=True,
         )
         pasos = lista(
-            "Comparar escenarios en minutos, no en días",
-            "Validar el motor con el IPU 2026",
-            "Probar el producto con datos de pago actualizados",
+            "Rangos de avalúo como en un acuerdo, sin repetir límites",
+            "Validar las tarifas con el acuerdo vigente",
+            "Bajar el despliegue después de la entrega",
             font_size=28,
         ).move_to(DOWN * 1.5)
 
@@ -738,20 +735,18 @@ class EntregaBase(primera.EntregaBase):
 
         self.narrar(
             (
-                "En la presentación final, la consultora valoró poder comparar escenarios en "
-                "minutos y explicar cada tarifa en palabras simples. Como próximos pasos "
-                "acordamos validar el motor con el impuesto de 2026 y probar el producto con datos "
-                "de pago actualizados antes de llevar una propuesta al Concejo. Cada reunión quedó "
-                "registrada en la bitácora de interacciones.",
+                "En la presentación final, el 29 de noviembre, mostramos el producto desplegado. "
+                "La consultora pidió mostrar los rangos de avalúo como en un acuerdo de tarifas, "
+                "sin repetir los límites, y destacó que la ciencia de datos es clave para el "
+                "desarrollo territorial. Todo quedó en la bitácora.",
                 mostrar_final,
             ),
-            simulado=True,
         )
         self.limpiar()
 
     def cierre(self):
-        # Peso en la nota: 15 %. Los dos primeros pasos ya se pueden decir; el impacto en los
-        # KPIs es simulado hasta cuantificarlo con el motor (issue #2).
+        # Peso en la nota: 15 %. Resume la sección 13 del reporte; el impacto en los KPIs es
+        # el del escenario de transición progresiva (B) en el motor.
         self.seccion("13. Conclusiones")
         logros = lista(
             "El producto compara escenarios con los dos indicadores y las alertas",
@@ -797,15 +792,13 @@ class EntregaBase(primera.EntregaBase):
         )
         self.narrar(
             (
-                "Con el producto en uso, la consultora podría acercar el impuesto facturado al "
-                "pleno en cada vigencia, eligiendo un escenario que mantenga el aumento en la cola "
-                "por debajo del umbral que fije la administración, y sustentarlo ante el Concejo "
-                "con cifras verificables. Gracias.",
+                "Con el producto en uso, en la transición progresiva el impuesto facturado pasaría "
+                "del 48 al 71 % del pleno, con el aumento en la cola a la vista, y el cobro se "
+                "dirigiría a los predios con más riesgo de no pagar. Gracias.",
                 lambda d: self.nota("Con el producto en uso: más cerca del pleno, con el choque bajo control.",
                                     **{"más cerca del pleno": C_AMARILLO, "con el choque bajo control": C_AMARILLO}),
             ),
             pausa=1.5,
-            simulado=True,
         )
         self.limpiar()
 

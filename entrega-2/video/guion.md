@@ -4,12 +4,12 @@ Generado a partir de `video_entrega_2.py`. No lo edite a mano: cambie la narraci
 
     uv run python -m herramientas_video.guion entrega-2/video/video_entrega_2.py
 
-**Duración: 11:54** de un máximo de 12:00.
+**Duración: 11:41** de un máximo de 12:00.
 Tiempos estimados a 15 caracteres por segundo; cambian cuando cada quien lea su parte.
 
 | Integrante | Tiempo de voz | Participación | Palabras |
 | --- | --- | --- | --- |
-| Daniel Felipe Triviño Santana | 3:21 | 31% | 464 |
+| Daniel Felipe Triviño Santana | 3:08 | 29% | 447 |
 | Nicolas Bedoya Figueroa | 2:50 | 26% | 403 |
 | Joubert Daniel Álvarez | 2:43 | 25% | 383 |
 | Gabriel Bejarano | 2:01 | 19% | 301 |
@@ -124,21 +124,21 @@ Y el modelo se puede cambiar sin tocar el código: basta reemplazar su archivo y
 
 Para desplegarlo usamos Docker: una imagen sin datos, que los lee en solo lectura, y otra con datos sintéticos para probarlo en cualquier equipo. Lo desplegamos en Google Cloud Run como prueba de concepto, con la API oculta detrás de la aplicación. Cualquier evaluador puede levantarlo con un solo comando de Docker Compose.
 
-> **Bloque de Daniel Felipe Triviño Santana: 2:19 de voz** (9:31 a 11:54)
+> **Bloque de Daniel Felipe Triviño Santana: 2:06 de voz** (9:30 a 11:41)
 
 ## 12. Retroalimentación de la organización
 
-**9:31 · Daniel Felipe Triviño Santana**
+**9:30 · Daniel Felipe Triviño Santana**
 
-*[Texto simulado, pendiente de escribir]* Durante el semestre tuvimos tres reuniones con Multiaservi. En la primera, el 17 de octubre, acordamos el alcance: escenarios de tarifas para 2027 y el recaudo esperado, siempre con cifras agregadas. En la segunda revisamos los avances del modelo y del producto, y la consultora pidió validar el motor con el acuerdo de tarifas vigente y aclarar qué valor registra la facturación.
+Tuvimos tres interacciones con Multiaservi. La primera fue el trabajo de todo el semestre en los proyectos del predial de la consultora: de ahí salieron los datos, la problemática y una versión completa del producto, un mapa con simulación de tarifas. En la reunión del 17 de octubre validamos la propuesta: la consultora la encontró útil y realista, y pidió sustentarla en los principios constitucionales de equidad y progresividad.
 
-*[Texto simulado, pendiente de escribir]* Esas conversaciones cambiaron el proyecto: le dimos prioridad a las alertas de legalidad y de vivienda de menor avalúo, que son las que más pesan en el Concejo, y a la exportación de un escenario congelado para sustentar la decisión.
+También advirtió que las normas del predial y del catastro no están armonizadas; por eso la progresividad y la legalidad son alertas del producto.
 
-*[Texto simulado, pendiente de escribir]* En la presentación final, la consultora valoró poder comparar escenarios en minutos y explicar cada tarifa en palabras simples. Como próximos pasos acordamos validar el motor con el impuesto de 2026 y probar el producto con datos de pago actualizados antes de llevar una propuesta al Concejo. Cada reunión quedó registrada en la bitácora de interacciones.
+En la presentación final, el 29 de noviembre, mostramos el producto desplegado. La consultora pidió mostrar los rangos de avalúo como en un acuerdo de tarifas, sin repetir los límites, y destacó que la ciencia de datos es clave para el desarrollo territorial. Todo quedó en la bitácora.
 
 ## 13. Conclusiones
 
-**10:43 · Daniel Felipe Triviño Santana**
+**10:32 · Daniel Felipe Triviño Santana**
 
 En conclusión, el producto cumple su objetivo: compara escenarios con los dos indicadores y las alertas, y estima el recaudo esperado. El modelo ordena bien el riesgo de no pago, aunque para el recaudo basta la tasa de pago por historial.
 
@@ -146,4 +146,4 @@ Las mayores dificultades fueron la fuga de información en el impuesto facturado
 
 ¿Basta el mejor modelo? Para priorizar el cobro aporta: encuentra más predios que no pagarán que la línea base. Para el recaudo de los escenarios no hace falta, porque la tasa por historial es más precisa. Lo que más falta no es un algoritmo mejor, sino mejores datos.
 
-*[Texto simulado, pendiente de escribir]* Con el producto en uso, la consultora podría acercar el impuesto facturado al pleno en cada vigencia, eligiendo un escenario que mantenga el aumento en la cola por debajo del umbral que fije la administración, y sustentarlo ante el Concejo con cifras verificables. Gracias.
+Con el producto en uso, en la transición progresiva el impuesto facturado pasaría del 48 al 71 % del pleno, con el aumento en la cola a la vista, y el cobro se dirigiría a los predios con más riesgo de no pagar. Gracias.
