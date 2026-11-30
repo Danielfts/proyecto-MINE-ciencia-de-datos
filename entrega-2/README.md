@@ -2,7 +2,7 @@
 
 Fecha límite: **domingo 29 de noviembre de 2026, 11:59 PM**. Los pendientes están en [TODO.md](../TODO.md). Participan los cuatro integrantes, incluido Gabriel Bejarano, que no participó en la primera entrega.
 
-**Estado:** andamiaje. Cada pieza tiene su estructura y lo que pide el enunciado; el contenido está por escribir (los textos que empiezan con "Pendiente").
+**Estado:** entregada el 29 de noviembre de 2026. El reporte tiene sus 13 secciones en 12 páginas; el video se monta con la voz grabada de cada integrante (ver [video/](video/) y `herramientas_video/montar_video.py`).
 
 **Cómo hacerlo:** el [sitio de prácticas del curso](https://datascience-uniandes.github.io/PracticasMachineLearning/) (PracticasMachineLearning) es la referencia principal para la preparación de datos, la validación, los modelos y el despliegue: sus prácticas y sus guías cortas con código. Cada notebook y el [producto](producto/README.md) enlazan las que le corresponden, y [course-contents/](../course-contents/README.md#relación-con-el-proyecto) relaciona cada actividad con su material del curso.
 
@@ -37,7 +37,7 @@ latexmk reporte.tex
 
 **Espacio fijo por sección.** Cada sección tiene un espacio fijo, en páginas, según su peso en la nota y su importancia, y los espacios suman exactamente 12 (el reparto y su razón están en un comentario al comienzo de `reporte.tex`). Al final de cada sección se rellena con espacio en blanco lo que le sobra, así que cada sección empieza siempre en el mismo lugar y el PDF tiene 12 páginas mientras ninguna se pase. Si una se pasa, la compilación lo avisa (`Espacio fijo: sección N (… páginas) se pasa por N líneas`) y aparece una marca amarilla al final de la sección: hay que acortarla. Mientras tanto el PDF tiene más de 12 páginas. Lo implementa [reporte/espacio.tex](reporte/espacio.tex); `\espaciovisiblefalse` quita, para la versión que se entrega, el texto gris que dice cuántas líneas le sobran a cada sección.
 
-**Heredado de la primera entrega.** Las secciones 1 a 7 llevan al comienzo la marca amarilla "Heredado de la primera entrega · pendiente de aprobación" (`\heredado`): son el texto de la primera entrega sin cambios. Se quita de cada sección cuando el equipo la apruebe. La sección 6 ya no la lleva: se reescribió con las mejoras del issue #1 y espera la revisión del equipo. Hoy esas secciones se pasan de su espacio, porque ocupaban 6 páginas y ahora tienen 3,65.
+**Secciones de la primera entrega.** Las secciones 1 a 7 se ajustaron a la retroalimentación de la rúbrica y a su espacio (la 7 se reescribió) y ya no llevan la marca "Heredado de la primera entrega" (`\heredado`, que sigue definido en `reporte.tex`).
 
 - Las mismas reglas de la [primera entrega](../entrega-1/README.md#reporte): el PDF se sube, debe compilarse con Arial (`pdffonts reporte.pdf`) y la compilación avisa si se pasa de **12** páginas (`pdfinfo reporte.pdf`).
 - Las fuentes van en [reporte/referencias.bib](reporte/referencias.bib), que empieza con las de la primera entrega.

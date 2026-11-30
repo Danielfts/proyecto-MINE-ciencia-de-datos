@@ -34,15 +34,15 @@ Estos son los nombres que deben aparecer en todas las entregas y artefactos del 
 
 ## Conclusiones (insights)
 
-De la primera entrega (sección 7 del [reporte](entrega-1/reporte/reporte.pdf) y etapa 8 del [notebook de entendimiento de los datos](entrega-1/notebooks/06-entendimiento-de-los-datos.ipynb)):
+De la entrega final (secciones 7 y 13 del [reporte](entrega-2/reporte/reporte.pdf) y [notebook 10](entrega-2/notebooks/10-construccion-y-evaluacion-del-modelo.ipynb)):
 
-1. **Los datos alcanzan para las dos preguntas del proyecto.** La facturación cubre el 87 % de los predios del levantamiento. Los problemas de calidad principales son valores de relleno y faltantes que dependen del régimen y de la visita; se marcan como faltantes y no impiden el análisis.
-2. **El catastro anterior estaba desactualizado.** El 64 % de los predios individuales tiene alguna novedad en su número predial y el 10 % son predios nuevos.
-3. **El avalúo depende casi solo del tamaño.** Con pocas variables se reproduce con un error relativo mediano de 13 %; la antigüedad y la altura aportan poco.
-4. **El historial de pago es la señal más fuerte, pero no basta.** Pagó en 2026 el 80,3 % de quienes pagaron en 2025 y el 0,3 % de quienes no. Aun así, cerca del 20 % de quienes pagaron en 2025 no pagó en 2026, y de los predios sin registro en 2025 (sobre todo nuevos y desenglobes) pagó el 56 %: ahí está la incertidumbre que debe resolver el modelo.
-5. **El impuesto se concentra en la cola.** El 1 % de los predios con mayor impuesto factura el 46,8 % del total y el 10 %, el 81,4 %. El choque que mide el KPI 2 recae en pocos predios, que pagan la mayor parte del impuesto.
+1. **Se factura la mitad del impuesto pleno.** En 2026 el IPU facturado fue el 48 % del pleno y los límites al aumento vencen en 2027. Con el escenario de transición progresiva llegaría al 71 %, con un aumento mediano de 48 millones de pesos en el 1 % de predios con mayor impuesto (tarifas de referencia, por validar con el acuerdo vigente).
+2. **El costo político se decide en pocos predios.** El 1 % de los predios con mayor impuesto factura el 46,8 % del total: el KPI 2 se mide ahí.
+3. **Ningún escenario cumple el guardrail de progresividad.** Los deciles 2 y 3 comparten el rango de 0 a 100 millones y el tope de la vivienda de menor avalúo frena al 3: no se corrige con límites, sino rediseñando los rangos bajos.
+4. **El historial de pago es la señal más fuerte.** Pagó el 80,3 % de quienes pagaron 2025 y el 0,3 % de quienes no. El *gradient boosting* ordena mejor el riesgo (ROC-AUC de 0,805 frente a 0,761 en prueba) y encuentra al 54 % de los que no pagan, frente al 39 % de la línea base: sirve para priorizar el cobro. Para el recaudo esperado, la tasa de pago por grupo del historial es más precisa ($-0,9$ % frente a $-3,9$ %).
+5. **Lo que más falta son datos, no algoritmos.** Fechas de pago y cartera, un identificador anonimizado del dueño, el impuesto liquidado que no cambie con el pago y varias vigencias de historia mejorarían el modelo más que uno más complejo.
 
-**Próximas acciones:** validar el motor de escenarios reproduciendo el impuesto facturado en 2026 con las tarifas vigentes, confirmar con Hacienda la fecha de corte del pago y, en la entrega final, preparar los datos y separar entrenamiento, validación y prueba.
+**Próximas acciones:** validar el motor con las tarifas del acuerdo vigente, rediseñar los rangos bajos de avalúo y mostrar los rangos como en un acuerdo, como pidió la organización.
 
 ## Organización del repositorio
 
