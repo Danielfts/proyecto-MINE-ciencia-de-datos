@@ -1,6 +1,6 @@
 # Declaración de uso de IA — entrega final (entrega 2)
 
-Partes del proyecto en las que se utilizó inteligencia artificial durante la entrega final (25 a 29 de noviembre de 2026), según lo exige el enunciado. Lo de la primera entrega está en [su declaración](../entrega-1/USO_DE_IA.md). Resume la bitácora detallada que lleva el equipo.
+Partes del proyecto en las que se utilizó inteligencia artificial durante la entrega final (25 a 30 de noviembre de 2026), según lo exige el enunciado. Lo de la primera entrega está en [su declaración](../entrega-1/USO_DE_IA.md). Resume la bitácora detallada que lleva el equipo.
 
 ## Herramientas
 
@@ -24,7 +24,7 @@ Lectura de los resultados de los modelos y la recomendación de cuál usar para 
 
 ### Documentación
 
-Secciones 8 a 13 del reporte y ajuste de las secciones heredadas a su espacio (pasos 5 y 7); bitácora de interacciones con la organización (paso 9); guion del video (paso 6).
+Secciones 8 a 13 del reporte y ajuste de las secciones heredadas a su espacio (pasos 5 y 7); bitácora de interacciones con la organización (paso 9); guion del video (paso 6); corrección de una mala lectura de la IA que encontró un integrante (paso 11).
 
 ## Pasos más relevantes, en orden cronológico
 
@@ -38,6 +38,7 @@ Secciones 8 a 13 del reporte y ajuste de las secciones heredadas a su espacio (p
 8. **Demostración de la aplicación** (29 nov., implementación). Un subagente recorrió la aplicación desplegada; la IA escribió un grabador que maneja Chrome sin interfaz y graba 60 s de uso sin voz, cuadro a cuadro, adaptado del que el equipo usó en otro curso. En la revisión encontró un error en el campo de avalúo del perfil hipotético, que quedó documentado.
 9. **Bitácora de interacciones** (29 nov., documentación). Transcribió en local las dos reuniones grabadas con la organización, cruzó la segunda con cuadros del video y redactó la bitácora y la sección 12 por categoría (problemática, producto, enfoque analítico y resultados). Para la tercera interacción, buscó en el correo de la consultora y en el historial de sus proyectos del predial la evidencia del trabajo con la organización durante el semestre. La organización aparece por el cargo de su representante y el municipio no se nombra.
 10. **Montaje del video** (29 nov., implementación). Herramientas para cortar las grabaciones de cada integrante en un clip por paso del guion (transcripción local con marcas de tiempo por palabra y alineación con el texto) y para montar el video con la voz grabada y la demostración dentro de su marco. Los pasos sin grabación usan la voz de prototipo, para montar por partes.
+11. **Corrección de una mala lectura de la IA** (30 nov., documentación; revisión de un integrante). Al leer el reporte ya entregado, Daniel encontró que la recomendación final le atribuía a la organización una petición que no hizo. En la primera reunión, su representante observó, como contexto, que la ley nacional no tiene una regla única y coherente para gravar los predios y manejar el impacto de las actualizaciones catastrales; la IA lo había resumido como "armonizar las normas del predial con las del catastro multipropósito" y lo había puesto como recomendación del proyecto. Con la explicación de Daniel, la IA lo quitó de la recomendación de la sección 13 y lo dejó como una observación de contexto, que excede el proyecto, en la sección 12 y en la bitácora. El cambio se subió después de la hora de cierre. El video publicado conserva la frase anterior en la sección 12.
 
 ## Prompts más relevantes
 
@@ -61,10 +62,14 @@ Copiados textualmente, en el idioma en que se escribieron. Lo que va entre corch
   > Yeah, let's try transcribing both meetings locally. In a very efficient way. [...] We will only consider vertex if the quality is very, very bad. [...]
 - Montaje (paso 10):
   > send an opus subagent to open whatsapp web [...] and download the audios sent by joubert and gabriel, and begin assembling the video with that (in a way that we can continue building it progressively)
+- Corrección de una mala lectura (paso 11):
+  > [...] In the final recommendations this is a misinterpretation of what [el representante de la organización] said: como pidió la organización, armonizar las normas del predial con las del catastro multipropósito
+
+  > What he meant when saying that predial and cadastre are not in harmony was that national law does not have a single, consistent and coherent ruling on taxing properties and handling the impacts of cadastral updates. it was a context observation, and its beyond our problem
 
 ## Flujo de trabajo apoyado por IA
 
 - **El equipo decide, la IA ejecuta y verifica.** Las decisiones de fondo (unidad de análisis, partición por dueño, elección del modelo, qué va en cada sección y quién lee cada parte del video) las tomó el equipo; la IA propuso opciones, las implementó y dejó en la bitácora qué verificó y qué no.
 - **Verificación antes de afirmar.** Los notebooks se ejecutaron de principio a fin; el reporte se compiló en cada cambio para comprobar el espacio de cada sección, las 12 páginas y la fuente; las cifras del reporte y del video se cotejaron con los notebooks; las transcripciones y los cortes de voz se revisaron con su porcentaje de texto reconocido.
 - **Datos protegidos.** Las grabaciones de las reuniones, sus transcripciones, los audios del video y el archivo de datos no se suben al repositorio; la transcripción se hizo en local, y ninguna salida muestra datos por predio ni nombra al municipio.
-- **Errores de la IA, a la vista.** Por ejemplo, la IA leyó mal los avisos de espacio del registro de LaTeX e informó que unas secciones se pasaban por una o dos líneas cuando eran más de veinte; lo detectó al revisar el PDF y se corrigió antes de recortar.
+- **Errores de la IA, a la vista.** Por ejemplo, la IA leyó mal los avisos de espacio del registro de LaTeX e informó que unas secciones se pasaban por una o dos líneas cuando eran más de veinte; lo detectó al revisar el PDF y se corrigió antes de recortar. Otro no lo detectó la IA: la mala lectura de lo que dijo la organización sobre el marco legal, que encontró un integrante al leer el reporte (paso 11).
