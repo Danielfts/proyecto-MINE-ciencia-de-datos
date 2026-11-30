@@ -563,17 +563,22 @@ anonimizado del dueño, y la confirmación con Hacienda del impuesto que registr
 % publica. El detalle técnico está en la carpeta del producto y en la guía de despliegue.
 \textit{Transición predial 2027} es una aplicación web para los consultores de Multiaservi: en
 segundos calcula el impuesto 2027 de cada predio bajo un escenario de tarifas y límites, y lo
-traduce a los indicadores de la sección~1. Reúne los cuatro componentes comprometidos: un motor
-de escenarios, el modelo de pago de la sección~\ref{sec:modelos}, una API y la aplicación web
-(figura~\ref{fig:arquitectura}; detalle en la \repo{entrega-2/producto/README.md}{carpeta del
-producto}).
+traduce a los indicadores de la sección~1. Reúne los cuatro componentes comprometidos
+(figura~\ref{fig:arquitectura} y tabla~\ref{tab:producto}; detalle en la
+\repo{entrega-2/producto/README.md}{carpeta del producto}).
 
-\textbf{Qué ve el usuario.} Una pantalla con las cinco zonas del wireframe de la sección~2:
-tarifas y límites; alertas de los guardrails; indicadores, con el recaudo esperado según el
-modelo; la lectura del escenario en lenguaje llano, y gráficas frente a 2026. Parte de cuatro
-escenarios de ejemplo, permite compararlos y exporta el elegido, congelado, para el Concejo. Una
-segunda pestaña simula un predio hipotético. Toda salida es agregada: la aplicación no muestra
-predios individuales ni datos personales.
+\textbf{Qué ve el usuario.} Las cinco zonas del wireframe de la sección~2: tarifas y límites,
+alertas de los guardrails, indicadores con el recaudo esperado, lectura en lenguaje llano y
+gráficas frente a 2026. Parte de cuatro escenarios de ejemplo, los compara y exporta el elegido,
+congelado, para el Concejo; otra pestaña simula un predio hipotético. Toda salida es agregada: no
+muestra predios individuales ni datos personales.
+
+\textbf{Cómo corre.} Un solo servicio en Google Cloud Run: la aplicación recibe al usuario y
+consulta a la API, que corre a su lado y no queda expuesta a internet. No hay un motor de base de
+datos: los predios y el modelo entrenado son dos archivos en un almacenamiento privado de Google
+Cloud, que la API lee en solo lectura y carga en memoria al arrancar. Para unos 19\,000 predios
+basta y evita administrar una base de datos. Sin uso, el servicio se apaga solo y no
+genera costo de cómputo; con uso, crece hasta tres instancias.
 
 \begin{figure}[H]
   \centering
@@ -614,30 +619,48 @@ predios individuales ni datos personales.
     \draw[flecha] (rev.north) -- (rev.north |- cr.south);
     \draw[flecha, dashed] (nb.north) -- (nb.north |- bd.south);
   \end{tikzpicture}
-  \caption{Arquitectura del producto. En amarillo, lo que usa la consultora; en gris, los datos
-    del municipio, que no se publican.}
+  \caption{Arquitectura del producto. En amarillo, lo que usa la consultora; en gris, los datos,
+    que no se publican.}
   \label{fig:arquitectura}
 \end{figure}
 
-\textbf{Cómo corre.} Un solo servicio en Google Cloud Run: la aplicación recibe al usuario y
-consulta a la API, que corre a su lado y no queda expuesta a internet. No hay un motor de base de
-datos: los predios y el modelo entrenado son dos archivos en un almacenamiento privado de Google
-Cloud, que la API lee en solo lectura y carga en memoria al arrancar. Para unos 19\,000 predios
-basta, y evita administrar y asegurar una base de datos. Sin uso, el servicio se apaga solo y no
-genera costo de cómputo; con uso, crece hasta tres instancias.
+% Componentes del prototipo: propuesta de Joubert (issue #8), resumida para que quepa junto al
+% texto de Gabriel. Su diagrama de módulos se dejó fuera porque repetía la figura anterior.
+\begin{table}[H]
+  \centering
+  \caption{Componentes del prototipo, en \texttt{entrega-2/producto/}.}
+  \label{tab:producto}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}
+                     >{\raggedright\arraybackslash}p{0.19\linewidth}
+                     >{\raggedright\arraybackslash}p{0.58\linewidth}@{}}
+    \toprule
+    Componente & Módulo & Qué hace \\
+    \midrule
+    Motor de escenarios & \texttt{motor.py}, \texttt{preparacion.py} &
+      Tarifas y límites sobre los 18\,802 predios; KPIs, meta y tres guardrails (tope legal
+      \cite{ley44}, progresividad y vivienda de menor avalúo); exportación con código de versión \\
+    Modelo de pago & \texttt{modelo.py} &
+      Carga cualquier \textit{pipeline} de scikit-learn (hoy, el \textit{gradient boosting} de
+      la sección~\ref{sec:modelos}); estima $R_{\text{esperado}}$ y se recarga sin reiniciar \\
+    API REST & \texttt{api.py} (FastAPI) &
+      Siete rutas: estado, predefinidos, simular, comparar, exportar, hipotético y recarga \\
+    Aplicación web & \texttt{app.py} (Dash) &
+      Las cinco zonas del wireframe, comparación, exportación y perfil hipotético \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \textbf{Integración y despliegue (CI/CD).} El código vive en GitHub. Para publicar una versión, un
 script construye la imagen del producto en Cloud Build, solo con el código y nunca con los datos;
 la guarda versionada en Artifact Registry y la publica como una nueva revisión de Cloud Run, y la
 anterior queda disponible para volver atrás. Hoy ese paso se lanza a mano; el siguiente es
-dispararlo en cada cambio de la rama principal, con pruebas automáticas antes de publicar. El
-modelo se entrena aparte, con los notebooks, y se sube al almacenamiento privado: cambiar de modelo
-no exige tocar el código.
+dispararlo en cada cambio de la rama principal, con pruebas automáticas. El modelo se entrena
+aparte, con los notebooks, y se sube al almacenamiento privado sin tocar el código.
 
-\textbf{Estado y límites.} Para depurar la aplicación se usaron datos de prueba, con la
-estructura del archivo real pero cifras inventadas; para la presentación de resultados a
-Multiaservi, el producto quedó desplegado en Cloud Run con los datos reales del municipio y el
-modelo elegido. La \repo{entrega-2/producto/despliegue/README.md}{guía de despliegue} explica cómo
+\textbf{Estado y límites.} Se depuró con datos de prueba (la estructura del archivo real con
+cifras inventadas) y, para la presentación a Multiaservi, quedó desplegado en Cloud Run con los
+datos reales y el modelo elegido. La \repo{entrega-2/producto/despliegue/README.md}{guía de despliegue} explica cómo
 reproducirlo. Antes
 de un uso real faltan tres cosas: validar con Hacienda las tarifas de los escenarios de ejemplo,
 que hoy son de referencia; servir la aplicación con un servidor de producción, y agregar un
