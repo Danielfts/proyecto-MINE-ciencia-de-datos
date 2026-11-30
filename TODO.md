@@ -11,7 +11,7 @@ Lista de pendientes derivada del enunciado ([Proyecto Final.pdf](Proyecto%20Fina
 
 - [x] Equipo de 4 integrantes (ver [README.md](README.md#integrantes))
 - [x] Organización real y stakeholder de contacto definidos (alcance, expectativas y acceso a los datos)
-- [ ] Producto de datos con al menos 3 de estos componentes: modelo de ML, API REST (o equivalente), aplicación web/mobile, dashboard
+- [x] Producto de datos con al menos 3 de estos componentes: modelo de ML, API REST (o equivalente), aplicación web/mobile, dashboard
 - [x] Informar a los docentes si se usan técnicas o herramientas no cubiertas en clase
 - [x] Repositorio de GitHub **público** y autocontenido, con todo indexado para fácil acceso
 - [x] README con integrantes, alcance, conclusiones (insights), organización del repositorio, instrucciones de ejecución y dependencias
@@ -77,15 +77,15 @@ Lista de pendientes derivada del enunciado ([Proyecto Final.pdf](Proyecto%20Fina
 
 ### 8. Preparación de datos (20%)
 
-- [ ] Describir el proceso y mostrar evidencia de los datos preparados
-- [ ] Detallar las transformaciones: nuevas características, codificación de categóricas, normalización, estandarización, imputación de faltantes, etc.
-- [ ] Diagrama de bloques funcional de los procesos implementados (recomendado)
+- [x] Describir el proceso y mostrar evidencia de los datos preparados
+- [x] Detallar las transformaciones: nuevas características, codificación de categóricas, normalización, estandarización, imputación de faltantes, etc.
+- [x] Diagrama de bloques funcional de los procesos implementados (recomendado)
 
 ### 9. Estrategia de validación y selección de modelo (5%)
 
-- [ ] Definir la estrategia de experimentación para entrenar y seleccionar el mejor modelo
-- [ ] Separar los datos en entrenamiento, validación y prueba
-- [ ] Reporte breve verificando que los subconjuntos conservan la distribución del conjunto original
+- [x] Definir la estrategia de experimentación para entrenar y seleccionar el mejor modelo
+- [x] Separar los datos en entrenamiento, validación y prueba
+- [x] Reporte breve verificando que los subconjuntos conservan la distribución del conjunto original
 
 ### 10. Construcción y evaluación del modelo (20%)
 
@@ -96,9 +96,9 @@ Lista de pendientes derivada del enunciado ([Proyecto Final.pdf](Proyecto%20Fina
 
 ### 11. Construcción del producto de datos (20%)
 
-- [ ] Prototipo funcional con el mejor modelo, API REST (o equivalente), aplicación web/mobile y/o dashboard
-- [ ] Mecanismo de despliegue
-- [ ] Diagrama de arquitectura del producto de datos
+- [x] Prototipo funcional con el mejor modelo, API REST (o equivalente), aplicación web/mobile y/o dashboard
+- [x] Mecanismo de despliegue
+- [x] Diagrama de arquitectura del producto de datos
 
 ### 12. Retroalimentación por parte de la organización (15%)
 
