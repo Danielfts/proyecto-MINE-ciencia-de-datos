@@ -153,6 +153,28 @@ def escribir(recorrido, archivo, orden, con_voz):
 
     destino = archivo.parent / "guion.md"
     destino.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
+    # Copia para que los integrantes graben: el texto simulado se reduce a [pendiente]
+    # (un solo marcador por tramo seguido), para que nadie lea ni grabe lo que no es real.
+    inicio = next(i for i, l in enumerate(lineas) if l.startswith("**Duración"))
+    grabar = [
+        lineas[0].replace("# Guion:", "# Guion para grabar:", 1),
+        "",
+        "Copia de [guion.md](guion.md) para leer y grabar: cada integrante lee su bloque. Lo que "
+        "todavía no está escrito dice **[pendiente]**. Se genera junto con guion.md, con la misma "
+        "orden; no la edite a mano.",
+        "",
+    ]
+    for linea in lineas[inicio:]:
+        if linea.startswith("*[Texto simulado"):
+            ultimo = next((l for l in reversed(grabar) if l), "")
+            if ultimo == "**[pendiente]**":
+                if grabar and grabar[-1] == "":
+                    grabar.pop()
+                continue
+            linea = "**[pendiente]**"
+        grabar.append(linea)
+    (archivo.parent / "guion-para-grabar.md").write_text("\n".join(grabar) + "\n", encoding="utf-8")
     return destino, total, limite
 
 

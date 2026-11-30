@@ -196,7 +196,7 @@ class EntregaBase(primera.EntregaBase):
             (
                 "La segunda, qué tan bien se anticipa si un predio pagará, es una clasificación "
                 "binaria con tres algoritmos, evaluada con ROC-AUC, pérdida logarítmica y "
-                "calibración, frente a repetir el pago de 2025.",
+                "calibración, frente a la tasa de pago de cada grupo del historial.",
                 lambda d: self.paso(d, FadeIn(modelo, shift=UP * 0.2)),
             ),
             quien=JOUBERT,
@@ -518,7 +518,7 @@ class EntregaBase(primera.EntregaBase):
                     FadeIn(base), tope=2.6,
                 ),
             ),
-            quien=DANIEL,
+            quien=GABRIEL,
         )
 
         resultado = VGroup(
@@ -713,7 +713,7 @@ class EntregaBase(primera.EntregaBase):
                 "registra la facturación.",
                 lambda d: self.paso(d, GrowArrow(flechas[0]), FadeIn(reuniones[1], shift=UP * 0.2)),
             ),
-            quien=GABRIEL,
+            quien=DANIEL,
             simulado=True,
         )
         self.narrar(
@@ -767,7 +767,7 @@ class EntregaBase(primera.EntregaBase):
                     d, LaggedStart(*[FadeIn(l, shift=RIGHT * 0.2) for l in logros], lag_ratio=0.5), tope=2.2
                 ),
             ),
-            quien=GABRIEL,
+            quien=DANIEL,
         )
         dificultades = lista(
             "Dificultades: la fuga del impuesto y los dueños con cientos de predios",
@@ -790,7 +790,7 @@ class EntregaBase(primera.EntregaBase):
             (
                 "¿Basta el mejor modelo? Para priorizar el cobro aporta: encuentra más predios que "
                 "no pagarán que la línea base. Para el recaudo de los escenarios no hace falta, "
-                "porque la tasa por historial es igual de buena. Lo que más falta no es un "
+                "porque la tasa por historial es más precisa. Lo que más falta no es un "
                 "algoritmo mejor, sino mejores datos.",
                 lambda d: self.nota("Lo que más falta no es un algoritmo mejor, sino mejores datos."),
             ),
